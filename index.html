@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار المراجعة الشامل | علوم الأرض والفضاء</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- إعدادات Tailwind لدعم الوضع الليلي والألوان المخصصة -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        /* تأثيرات بطاقة المصطلحات (Flip Card) */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* إخفاء شريط التمرير مع إبقاء التمرير فعال */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-tight">علوم الأرض والفضاء</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">اختبار المراجعة الشامل التفاعلي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر الوضع الليلي -->
+                <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تغيير المظهر">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <!-- زر إنهاء الاختبار -->
+                <button onclick="showFinalResult()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-sm font-bold shadow-sm transition">
+                    النتيجة النهائية
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التقدم (Progress Bar) -->
+        <div class="max-w-5xl mx-auto px-4 pb-3">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
+                <span id="progressText">التقدم: 0 من 35 سؤالاً مقيمًا</span>
+                <span id="scoreBadge" class="text-sky-600 dark:text-sky-400 font-bold">الدرجة الحالية: 0 / 35</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-l from-sky-400 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات للتنقل -->
+        <nav class="max-w-5xl mx-auto px-4 overflow-x-auto no-scrollbar">
+            <div class="flex gap-2 pb-2 min-w-max">
+                <button onclick="switchTab('mcq')" id="tab-mcq" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm">
+                    1. اختيار من متعدد (20)
+                </button>
+                <button onclick="switchTab('tf')" id="tab-tf" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    2. صح وخطأ (10)
+                </button>
+                <button onclick="switchTab('terms')" id="tab-terms" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    3. المصطلحات (7)
+                </button>
+                <button onclick="switchTab('matching')" id="tab-matching" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    4. سؤال التوصيل (5)
+                </button>
+                <button onclick="switchTab('volcano')" id="tab-volcano" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    5. مقارنة البراكين
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- 1. قسم الاختيار من متعدد -->
+        <section id="section-mcq" class="tab-section space-y-4">
+            <div class="bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-sky-900 dark:text-sky-200">أولاً: الاختيار من متعدد</h2>
+                    <p class="text-sm text-sky-700 dark:text-sky-300/80">اختر الإجابة الصحيحة لكل سؤال ليتم التصحيح فوراً.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-sky-600 dark:text-sky-400 shadow-sm">20 سؤالاً</span>
+            </div>
+            <div id="mcqContainer" class="grid gap-4"></div>
+        </section>
+
+        <!-- 2. قسم صح وخطأ -->
+        <section id="section-tf" class="tab-section hidden space-y-4">
+            <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-indigo-900 dark:text-indigo-200">ثانياً: صح أم خطأ</h2>
+                    <p class="text-sm text-indigo-700 dark:text-indigo-300/80">حدد صحة العبارة. عند اختيار "خطأ" أو الإجابة الخاطئة سيظهر التصحيح العلمي.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-indigo-600 dark:text-indigo-400 shadow-sm">10 أسئلة</span>
+            </div>
+            <div id="tfContainer" class="grid gap-4"></div>
+        </section>
+
+        <!-- 3. قسم المصطلحات (بطاقات تفاعلية) -->
+        <section id="section-terms" class="tab-section hidden space-y-4">
+            <div class="bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-teal-900 dark:text-teal-200">ثالثاً: بطاقات المصطلحات العلمية</h2>
+                    <p class="text-sm text-teal-700 dark:text-teal-300/80">اضغط على أي بطاقة لقلبها وإظهار المصطلح العلمي المناسب للتعريف.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-teal-600 dark:text-teal-400 shadow-sm">7 مصطلحات</span>
+            </div>
+            <div id="termsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 4. قسم التوصيل (صلي) -->
+        <section id="section-matching" class="tab-section hidden space-y-4">
+            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-amber-900 dark:text-amber-200">رابعاً: سؤال التوصيل (صلي)</h2>
+                    <p class="text-sm text-amber-700 dark:text-amber-300/80">اختر المصطلح المناسب لكل عبارة من القائمة المنسدلة للتأكد من إجابتك.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-amber-600 dark:text-amber-400 shadow-sm">5 عبارات</span>
+            </div>
+            <div class="bg-blue-50 dark:bg-slate-800/70 border border-blue-200 dark:border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-blue-800 dark:text-blue-200">
+                <strong>ملاحظة علمية:</strong> في ورقة المراجعة الأصلية كُتبت "اللزوجة" بجانب عبارة مقاومة المواد للخدش، ولكن الإجابة العلمية الصحيحة هي <strong>القساوة</strong> وقد تم اعتمادها هنا.
+            </div>
+            <div id="matchingContainer" class="grid gap-4"></div>
+        </section>
+
+        <!-- 5. قسم مقارنة البراكين -->
+        <section id="section-volcano" class="tab-section hidden space-y-4">
+            <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-4">
+                <h2 class="text-lg font-bold text-rose-900 dark:text-rose-200">خامساً: مقارنة بين البراكين المخروطية والدرعية</h2>
+                <p class="text-sm text-rose-700 dark:text-rose-300/80">راجع الفروق الأساسية بين نوعي البراكين بسهولة عبر الجدول التفاعلي التالي.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700">
+                                <th class="p-4 font-bold text-sm sm:text-base">وجه المقارنة</th>
+                                <th class="p-4 font-bold text-sm sm:text-base text-rose-600 dark:text-rose-400">البراكين المخروطية</th>
+                                <th class="p-4 font-bold text-sm sm:text-base text-sky-600 dark:text-sky-400">البراكين الدرعية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm sm:text-base">
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">الحجم</td>
+                                <td class="p-4">أصغر الأنواع</td>
+                                <td class="p-4">أضخم الأنواع</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">شدة الثوران</td>
+                                <td class="p-4">عنيفة</td>
+                                <td class="p-4">هادئة</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">الشكل</td>
+                                <td class="p-4">شديدة الانحدار</td>
+                                <td class="p-4">قليلة الانحدار</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">مثال</td>
+                                <td class="p-4">مدينة العيص</td>
+                                <td class="p-4">جبل الملساء</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة النتيجة النهائية (Modal) -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-center transform transition-all">
+            <div id="resultIcon" class="w-20 h-20 mx-auto mb-4 rounded-full bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-4xl">
+                🏆
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">نتيجتك في الاختبار</h3>
+            <p id="resultMessage" class="text-slate-600 dark:text-slate-400 text-sm mb-5">ممتاز! واصل المراجعة والتفوق.</p>
+
+            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 mb-6">
+                <div class="text-4xl font-extrabold text-sky-600 dark:text-sky-400 mb-1" id="finalScoreText">0 / 35</div>
+                <div class="text-xs font-medium text-slate-500 dark:text-slate-400" id="finalPercentText">النسبة المئوية: 0%</div>
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 text-xs">
+                    <div>
+                        <div class="font-bold text-slate-700 dark:text-slate-200">الاختيارات</div>
+                        <div id="resMcq" class="text-sky-600 dark:text-sky-400 font-bold">0/20</div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-slate-700 dark:text-slate-200">صح وخطأ</div>
+                        <div id="resTf" class="text-indigo-600 dark:text-indigo-400 font-bold">0/10</div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-slate-700 dark:text-slate-200">التوصيل</div>
+                        <div id="resMatch" class="text-amber-600 dark:text-amber-400 font-bold">0/5</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="resetQuiz()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
+                    إعادة المحاولة
+                </button>
+                <button onclick="closeResultModal()" class="flex-1 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="mt-auto py-5 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+        تم تصميم الموقع لمراجعة مادة علوم الأرض والفضاء • جميع الحقوق محفوظة للتعليم التفاعلي
+    </footer>
+
+    <script>
+        // --- بيانات الأسئلة ---
+        const mcqData = [
+            { q: "العلم المعني بدراسة الأجرام السماوية:", options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"], correct: 0 },
+            { q: "عبارة عن مجموعات هائلة من النجوم والغاز والغبار المرتبطة ببعضها بفعل الجاذبية:", options: ["المجرات", "السحب", "الكواكب", "النجوم"], correct: 0 },
+            { q: "أي النجوم هي الأسخن؟", options: ["النجوم الصفراء", "النجوم الزرقاء", "النجوم الحمراء", "النجوم البرتقالية"], correct: 1 },
+            { q: "أن الخط الوهمي الواصل بين الكوكب والشمس يرسم مساحات متساوية في أزمنة متساوية، قانون:", options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"], correct: 1 },
+            { q: "مدار يقع على ارتفاع أقل من 2000 كيلو، هو المدار الأرضي:", options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"], correct: 0 },
+            { q: "جسم صلب تترتب فيه الذرات بنمط متكرر:", options: ["السكر", "البلورة", "المعدن", "الألماس الصناعي"], correct: 1 },
+            { q: "مقياس قابلية المعدن للخدش:", options: ["القساوة", "المخدش", "اللون", "البريق"], correct: 0 },
+            { q: "لون مسحوق المعدن هو:", options: ["القساوة", "المخدش", "اللون", "البريق"], correct: 1 },
+            { q: "مقياس الكثافة الأكثر استخدامًا من الجيولوجي:", options: ["المخدش", "القساوة", "اللون", "الوزن النوعي"], correct: 3 },
+            { q: "أي العناصر الآتية أكثر شيوعًا في القشرة الأرضية؟", options: ["الصوديوم", "الحديد", "السيليكون", "الكربون"], correct: 2 },
+            { q: "صهارة تتدفق على سطح الأرض:", options: ["اللابة", "الصهارة", "البركان", "الماء"], correct: 0 },
+            { q: "عملية تصلب بلورات المعادن وانفصالها:", options: ["الانصهار الكلي", "الانصهار الجزئي", "التبلور الكلي", "التبلور الجزئي"], correct: 3 },
+            { q: "أي العوامل الآتية لا يؤثر في تكون الصهارة؟", options: ["الحجم", "درجة الحرارة", "الضغط", "المكونات المعدنية"], correct: 0 },
+            { q: "ما المصطلح الذي يصف الصخور النارية التي تتبلور داخل الأرض؟", options: ["اللابة", "الصهارة", "الجوفية", "السطحية"], correct: 2 },
+            { q: "ما الراسب الفتاتي الذي حجم حبيباته أصغر فيما يأتي؟", options: ["الرمل", "الطين", "الحصى", "حجر الطمي"], correct: 1 },
+            { q: "من أدلة فاجنر على الانجراف القاري:", options: ["التكوينات الصخرية", "الأحافير", "المناخ القديم", "جميع ما سبق"], correct: 3 },
+            { q: "جهاز قياس المغناطيسية يستعمل لدراسة:", options: ["قوة الزلازل", "مكونات الصخور", "صلابة الصخور", "قاع المحيط"], correct: 3 },
+            { q: "عندما تبدأ القشرة القارية في الانفصال إلى أجزاء طولية تتشكل:", options: ["الزلازل", "البراكين", "حفرة الانهدام", "الفيضانات"], correct: 2 },
+            { q: "من المعالم التي لا توجد عند الحدود المتقاربة:", options: ["ظهر المحيط", "سلسلة جبال مطوية", "أخدود بحري عميق", "قوس جزر بركاني"], correct: 0 },
+            { q: "ما نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة؟", options: ["الدرعي", "المركب", "المخروطي", "الطفوح"], correct: 1 }
+        ];
+
+        const tfData = [
+            { q: "اللابة المتصلبة والقطع الصخرية التي تقذفها البراكين أثناء ثورانها تسمى المقذوفات الصلبة.", correct: true, correction: "" },
+            { q: "تتصخر الرسوبيات بعمليتين التراص والسمنتة.", correct: true, correction: "" },
+            { q: "يتعين كل نوع من حدود الصفائح بمعالم جيولوجية محددة.", correct: true, correction: "" },
+            { q: "درجة الحرارة والضغط ووجود الماء عوامل لا تؤثر في تشكل الصخور.", correct: false, correction: "التصحيح: تؤثر" },
+            { q: "شدة الزلزال هي مقياس للدمار الذي يحدثه الزلزال.", correct: true, correction: "" },
+            { q: "تتحرك الصفائح بسرعات واتجاهات مختلفة على سطح الأرض.", correct: true, correction: "" },
+            { q: "تتخصص المعادن المختلفة وتتبلور عند درجات حرارة متشابهة.", correct: false, correction: "التصحيح: مختلفة" },
+            { q: "الأحجار الكريمة معادن قيمة لندرتها وجمالها.", correct: true, correction: "" },
+            { q: "ينص قانون كبلر الثاني على أن الكواكب تدور حول الشمس بمدارات على شكل قطع ناقص وتقع الشمس في إحدى بؤرتيه.", correct: false, correction: "التصحيح: القانون الأول" },
+            { q: "يتيح مخطط التسلسل الرئيسي فهم دورات حياة النجم عند تحديد موضعه في المخطط.", correct: true, correction: "" }
+        ];
+
+        const termsData = [
+            { def: "الزمن المنقضي منذ حدوث الانفجار العظيم.", term: "عمر الكون" },
+            { def: "هي أنظمة مصممة ومهيأة للعمل في الفضاء، تختلف في أنواعها باختلاف مهامها.", term: "المركبات الفضائية" },
+            { def: "مادة صلبة غير عضوية، توجد في الطبيعة، لها تركيب كيميائي، وشكل بلوري ثابت.", term: "المعدن" },
+            { def: "معدن يمكن استخلاص فلز أو أكثر منه وتكون مجدية اقتصادياً.", term: "الخام" },
+            { def: "ترتب الصخور على هيئة طبقات أفقية.", term: "التطبق" },
+            { def: "هي كل ما يحفظ من بقايا أو آثار للمخلوقات عاشت في الماضي.", term: "الأحافير" },
+            { def: "خط وهمي على الخريطة يصل بين نقاط لها نفس العمر.", term: "خطوط تساوي العمر" }
+        ];
+
+        const matchingData = [
+            { q: "من أهم الخصائص الملاحظة في المعادن، ولكنها أقل الخصائص في التعرف عليها.", answer: "اللون" },
+            { q: "تسمى الخاصية الفيزيائية التي تصف مقاومة المواد للخدش.", answer: "القساوة" },
+            { q: "ينشأ عندما تتعرض مناطق واسعة من القشرة الأرضية للحرارة وضغط مرتفعين.", answer: "التحول الإقليمي" },
+            { q: "سلسلة جبلية ضخمة تمتد تحت الماء على طول قيعان المحيطات في جميع أنحاء الأرض.", answer: "ظهر المحيط" },
+            { q: "أول من اقترح فكرة حركة القارات العالم الألماني.", answer: "ألفريد فاجنر" }
+        ];
+
+        const matchingOptions = ["اللون", "القساوة", "التحول الإقليمي", "ظهر المحيط", "ألفريد فاجنر"];
+
+        // --- حالة الاختبار ---
+        let userMcq = {};
+        let userTf = {};
+        let userMatch = {};
+
+        // --- تهيئة المظهر (الوضع الليلي) ---
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        // --- التبديل بين التبويبات ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- بناء أسئلة الاختيار من متعدد ---
+        function renderMcq() {
+            const container = document.getElementById('mcqContainer');
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            container.innerHTML = mcqData.map((item, qIndex) => `
+                <div id="mcq-card-${qIndex}" class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-4 flex gap-2">
+                        <span class="w-7 h-7 shrink-0 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 flex items-center justify-center text-sm">${qIndex + 1}</span>
+                        <span>${item.q}</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, oIndex) => `
+                            <button id="mcq-${qIndex}-${oIndex}" onclick="selectMcq(${qIndex}, ${oIndex})"
+                                class="w-full text-right px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition flex items-center gap-2.5">
+                                <span class="w-6 h-6 shrink-0 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold">${letters[oIndex]}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectMcq(qIndex, oIndex) {
+            if (userMcq[qIndex] !== undefined) return; // تم التصحيح مسبقاً
+            userMcq[qIndex] = oIndex;
+            const correct = mcqData[qIndex].correct;
+
+            mcqData[qIndex].options.forEach((_, idx) => {
+                const btn = document.getElementById(`mcq-${qIndex}-${idx}`);
+                btn.classList.add('cursor-default');
+                btn.classList.remove('hover:bg-sky-50', 'dark:hover:bg-slate-800');
+
+                if (idx === correct) {
+                    btn.className = "w-full text-right px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold text-sm flex items-center gap-2.5";
+                } else if (idx === oIndex && oIndex !== correct) {
+                    btn.className = "w-full text-right px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-bold text-sm flex items-center gap-2.5";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+            updateProgress();
+        }
+
+        // --- بناء أسئلة صح وخطأ ---
+        function renderTf() {
+            const container = document.getElementById('tfContainer');
+            container.innerHTML = tfData.map((item, qIndex) => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base mb-4 flex gap-2">
+                        <span class="w-7 h-7 shrink-0 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-sm">${qIndex + 1}</span>
+                        <span>${item.q}</span>
+                    </h3>
+                    <div class="flex gap-3">
+                        <button id="tf-${qIndex}-true" onclick="selectTf(${qIndex}, true)"
+                            class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 font-bold text-sm transition">
+                            ✓ صح
+                        </button>
+                        <button id="tf-${qIndex}-false" onclick="selectTf(${qIndex}, false)"
+                            class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-bold text-sm transition">
+                            ✗ خطأ
+                        </button>
+                    </div>
+                    <div id="tf-feedback-${qIndex}" class="hidden mt-3 p-3 rounded-xl text-sm font-medium"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectTf(qIndex, val) {
+            if (userTf[qIndex] !== undefined) return;
+            userTf[qIndex] = val;
+            const item = tfData[qIndex];
+            const isCorrect = val === item.correct;
+
+            const btnTrue = document.getElementById(`tf-${qIndex}-true`);
+            const btnFalse = document.getElementById(`tf-${qIndex}-false`);
+            const feedback = document.getElementById(`tf-feedback-${qIndex}`);
+
+            const selectedBtn = val ? btnTrue : btnFalse;
+            if (isCorrect) {
+                selectedBtn.className = "flex-1 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold text-sm";
+                feedback.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+                feedback.textContent = item.correct ? "إجابة صحيحة!" : `إجابة صحيحة! ${item.correction}`;
+            } else {
+                selectedBtn.className = "flex-1 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold text-sm";
+                feedback.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
+                feedback.textContent = item.correct ? "إجابة خاطئة. العبارة صحيحة." : `إجابة خاطئة. العبارة خاطئة، و${item.correction}`;
+            }
+            feedback.classList.remove('hidden');
+            updateProgress();
+        }
+
+        // --- بناء بطاقات المصطلحات ---
+        function renderTerms() {
+            const container = document.getElementById('termsContainer');
+            container.innerHTML = termsData.map((item, idx) => `
+                <div onclick="this.classList.toggle('flipped')" class="perspective h-44 cursor-pointer group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white dark:bg-slate-900 border-2 border-teal-200 dark:border-teal-800/70 p-4 shadow-sm group-hover:shadow-md transition">
+                            <span class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-2">التعريف (${idx + 1}) • اضغط للقلب</span>
+                            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">${item.def}</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-teal-600 to-sky-700 text-white p-4 shadow-md">
+                            <span class="text-xs opacity-80 mb-1">المصطلح العلمي</span>
+                            <h3 class="text-xl font-extrabold">${item.term}</h3>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- بناء سؤال التوصيل ---
+        function renderMatching() {
+            const container = document.getElementById('matchingContainer');
+            container.innerHTML = matchingData.map((item, idx) => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex gap-2.5 items-start">
+                        <span class="w-7 h-7 shrink-0 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-sm font-bold">${idx + 1}</span>
+                        <p class="font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">${item.q}</p>
+                    </div>
+                    <div class="shrink-0 w-full sm:w-52">
+                        <select id="match-select-${idx}" onchange="selectMatch(${idx}, this.value)"
+                            class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="">-- اختر المصطلح --</option>
+                            ${matchingOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                        <div id="match-feedback-${idx}" class="text-xs font-bold mt-1.5 hidden"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectMatch(idx, val) {
+            if (!val) return;
+            userMatch[idx] = val;
+            const correct = matchingData[idx].answer;
+            const selectEl = document.getElementById(`match-select-${idx}`);
+            const fb = document.getElementById(`match-feedback-${idx}`);
+
+            fb.classList.remove('hidden');
+            if (val === correct) {
+                selectEl.className = "w-full p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-sm font-bold";
+                fb.className = "text-xs font-bold mt-1.5 text-emerald-600 dark:text-emerald-400";
+                fb.textContent = "✓ إجابة صحيحة";
+            } else {
+                selectEl.className = "w-full p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-sm font-bold";
+                fb.className = "text-xs font-bold mt-1.5 text-rose-600 dark:text-rose-400";
+                fb.textContent = `✗ خاطئة (الصحيح: ${correct})`;
+            }
+            updateProgress();
+        }
+
+        // --- حساب الدرجات وشريط التقدم ---
+        function calculateScores() {
+            let mcqScore = 0;
+            for (let i in userMcq) {
+                if (userMcq[i] === mcqData[i].correct) mcqScore++;
+            }
+            let tfScore = 0;
+            for (let i in userTf) {
+                if (userTf[i] === tfData[i].correct) tfScore++;
+            }
+            let matchScore = 0;
+            for (let i in userMatch) {
+                if (userMatch[i] === matchingData[i].answer) matchScore++;
+            }
+            const answered = Object.keys(userMcq).length + Object.keys(userTf).length + Object.keys(userMatch).length;
+            const totalScore = mcqScore + tfScore + matchScore;
+            return { mcqScore, tfScore, matchScore, answered, totalScore, totalQuestions: 35 };
+        }
+
+        function updateProgress() {
+            const { answered, totalScore, totalQuestions } = calculateScores();
+            const percent = Math.round((answered / totalQuestions) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `التقدم: ${answered} من ${totalQuestions} سؤالاً مقيمًا`;
+            document.getElementById('scoreBadge').textContent = `الدرجة الحالية: ${totalScore} / ${totalQuestions}`;
+        }
+
+        // --- نافذة النتيجة النهائية ---
+        function showFinalResult() {
+            const { mcqScore, tfScore, matchScore, totalScore, totalQuestions } = calculateScores();
+            const pct = Math.round((totalScore / totalQuestions) * 100);
+
+            document.getElementById('finalScoreText').textContent = `${totalScore} / ${totalQuestions}`;
+            document.getElementById('finalPercentText').textContent = `النسبة المئوية: ${pct}%`;
+            document.getElementById('resMcq').textContent = `${mcqScore}/20`;
+            document.getElementById('resTf').textContent = `${tfScore}/10`;
+            document.getElementById('resMatch').textContent = `${matchScore}/5`;
+
+            const msg = document.getElementById('resultMessage');
+            const icon = document.getElementById('resultIcon');
+            if (pct >= 90) {
+                icon.textContent = "🏆";
+                msg.textContent = "ممتاز جداً! إلمام رائع بمادة علوم الأرض والفضاء.";
+            } else if (pct >= 70) {
+                icon.textContent = "🌟";
+                msg.textContent = "جيد جداً! أداء مميز مع مراجعة بسيطة للأخطاء.";
+            } else {
+                icon.textContent = "📚";
+                msg.textContent = "لا بأس، راجع البطاقات وحاول مرة أخرى لتحسين درجتك!";
+            }
+
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetQuiz() {
+            userMcq = {};
+            userTf = {};
+            userMatch = {};
+            renderMcq();
+            renderTf();
+            renderMatching();
+            updateProgress();
+            closeResultModal();
+            switchTab('mcq');
+        }
+
+        // تشغيل الدوال عند تحميل الصفحة
+        window.onload = function() {
+            renderMcq();
+            renderTf();
+            renderTerms();
+            renderMatching();
+            updateProgress();
+        };
+    </script>
+</body>
+</html>
