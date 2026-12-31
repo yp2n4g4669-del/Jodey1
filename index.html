@@ -289,6 +289,25 @@
         </div>
     </footer>
 
+    <!-- ==================== FLOATING WHATSAPP ICON ==================== -->
+    <a
+        id="floating-whatsapp-btn"
+        href="https://wa.me/966535966567"
+        target="_blank"
+        rel="noopener"
+        aria-label="تواصل معنا عبر واتساب"
+        title="تواصل معنا عبر واتساب"
+        class="fixed bottom-6 end-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-[#25D366]/35"
+    >
+        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.1"/>
+            <path
+                d="M21.8 18.9C21.5 18.7 19.9 17.9 19.6 17.8C19.3 17.7 19.1 17.7 18.9 18C18.7 18.3 18.1 19 17.9 19.2C17.7 19.4 17.6 19.4 17.3 19.3C17 19.1 16 18.8 14.8 17.7C13.9 16.9 13.3 15.9 13.1 15.6C12.9 15.3 13.1 15.1 13.2 15C13.4 14.8 13.5 14.6 13.7 14.4C13.8 14.2 13.9 14.1 14 13.9C14.1 13.7 14 13.5 13.9 13.3C13.8 13.1 13.2 11.6 12.9 11C12.7 10.4 12.4 10.5 12.2 10.5H11.6C11.4 10.5 11.1 10.6 10.8 10.9C10.5 11.2 9.8 11.9 9.8 13.4C9.8 14.9 10.9 16.3 11.1 16.5C11.3 16.7 13.2 19.7 16.2 21C16.9 21.3 17.5 21.5 17.9 21.6C18.6 21.8 19.3 21.8 19.8 21.7C20.4 21.6 21.6 20.9 21.8 20.2C22.1 19.5 22.1 19 21.8 18.9Z"
+                fill="currentColor"
+            />
+        </svg>
+    </a>
+
     <div id="cart-backdrop" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
     <aside id="cart-drawer" class="fixed top-0 start-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full rtl:translate-x-full drawer-transition flex flex-col">
         <div class="p-5 bg-ink text-white flex items-center justify-between">
@@ -374,6 +393,8 @@
                 sendWhatsApp: 'إرسال الطلب عبر واتساب (0535966567)',
                 qtyLabel: 'الكمية',
                 removeBtn: 'حذف',
+                waFloatingLabel: 'تواصل معنا عبر واتساب',
+                waFloatingGreeting: 'السلام عليكم مصنع جودي باك، أرغب في الاستفسار.',
                 waHeader: 'السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:',
                 waContactHeader: 'السلام عليكم مصنع جودي باك، طلب عرض سعر / تواصل مباشر:',
                 waName: 'الاسم / المنشأة',
@@ -438,6 +459,8 @@
                 sendWhatsApp: 'Send Request via WhatsApp (0535966567)',
                 qtyLabel: 'Qty',
                 removeBtn: 'Remove',
+                waFloatingLabel: 'Chat with us on WhatsApp',
+                waFloatingGreeting: 'Hello Joody Pack, I would like to inquire.',
                 waHeader: 'Hello Joody Pack, I would like to request a quote:',
                 waContactHeader: 'Hello Joody Pack, quote / direct inquiry:',
                 waName: 'Name / Company',
@@ -580,6 +603,13 @@
 
             document.getElementById('footer-copy').textContent = t.footerCopy;
             document.getElementById('footer-meta').textContent = t.footerMeta;
+
+            const waFloat = document.getElementById('floating-whatsapp-btn');
+            if (waFloat) {
+                waFloat.setAttribute('aria-label', t.waFloatingLabel);
+                waFloat.setAttribute('title', t.waFloatingLabel);
+                waFloat.href = `https://wa.me/966535966567?text=${encodeURIComponent(t.waFloatingGreeting)}`;
+            }
 
             document.getElementById('cart-title').textContent = t.cartTitle;
             document.getElementById('cart-total-label').textContent = t.cartTotalLabel;
