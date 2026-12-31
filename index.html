@@ -1,23 +1,16 @@
 <!DOCTYPE html>
-<!-- تحديد اللغة العربية واتجاه العرض من اليمين إلى اليسار (RTL) مع تفعيل التمرير السلس -->
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-    <!-- ترميز الأحرف لدعم العربية بشكل مثالي -->
     <meta charset="UTF-8">
-    <!-- ضبط التجاوب مع شاشات الجوال والأجهزة اللوحية وسطح المكتب -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- عنوان الصفحة في المتصفح -->
     <title>جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف</title>
 
-    <!-- استدعاء مكتبة Tailwind CSS عبر CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- استدعاء خطي Cairo و IBM Plex Sans Arabic لجمالية عصرية ووضوح عالٍ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- تخصيص الألوان والخطوط في Tailwind CSS لتتوافق مع هوية JOODY PACK (كهرماني ذهبي + سماوي بترولي) -->
     <script>
         tailwind.config = {
             theme: {
@@ -27,23 +20,21 @@
                         body: ['IBM Plex Sans Arabic', 'sans-serif'],
                     },
                     colors: {
-                        ink: '#0F172A',          // كحلي داكن للنصوص والعناوين الرئيسية
-                        charcoal: '#242729',     // خلفية داكنة مطابقة لصورة شعار JOODY PACK
-                        muted: '#475569',        // رمادي للنصوص الثانوية
-                        canvas: '#F8FAFC',       // خلفية نظيفة وعصرية
-                        accent: '#137C91',       // سماوي بترولي مستخرج من الشعار
-                        cyanbrand: '#1EA1B8',    // سماوي فاتح للشعار
-                        amberline: '#D98A1C',    // كهرماني داكن للشعار
-                        goldbrand: '#F5A623',    // ذهبي كهرماني للشعار
+                        ink: '#0F172A',
+                        charcoal: '#242729',
+                        muted: '#475569',
+                        canvas: '#F8FAFC',
+                        accent: '#137C91',
+                        cyanbrand: '#1EA1B8',
+                        amberline: '#D98A1C',
+                        goldbrand: '#F5A623',
                     }
                 }
             }
         }
     </script>
 
-    <!-- تنسيقات CSS مخصصة للحركة، الشفافية، وشريط التمرير -->
     <style>
-        /* إعداد الخط الأساسي والخلفية */
         body {
             font-family: 'IBM Plex Sans Arabic', sans-serif;
             background-color: #F8FAFC;
@@ -55,21 +46,30 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        /* شريط تنقل زجاجي خفيف */
         .glass-header {
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
 
-        /* حركة انزلاق السلة الجانبية */
         .drawer-transition {
             transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
-            <!-- هوية مصنع جودي باك (شعار ثلاثي الأبعاد SVG + دعم صورة محلية logo.jpg مع بديل تلقائي) -->
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="glass-header sticky top-0 z-40 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
             <a href="#catalog-top" class="flex items-center gap-3 shrink-0 group">
                 <div class="relative h-12 min-w-[146px] px-2.5 rounded-xl bg-charcoal border border-slate-700/80 flex items-center justify-center gap-2 shadow-sm overflow-hidden group-hover:border-goldbrand/70 transition-colors">
-                    <!-- slot صورة الشعار المحلية (تظهر تلقائياً إذا وُجد ملف logo.jpg بجانب index.html) -->
                     <img
                         id="brand-logo-img"
                         src="logo.jpg"
@@ -78,28 +78,23 @@
                         onload="handleLogoImageLoad(this)"
                         onerror="handleLogoImageError(this)"
                     />
-                    <!-- المكون البديل/الأساسي: شعار JOODY PACK الهندسي ثلاثي الأبعاد (SVG) -->
                     <span id="brand-logo-svg-wrap" class="flex items-center gap-2">
                         <svg class="w-10 h-9 shrink-0" viewBox="0 0 132 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- مكعب سماوي يساري (Isometric Cyan Cube) -->
                             <polygon points="24,24 39,17 54,24 39,31" fill="#46C2D6"/>
                             <polygon points="24,24 39,31 39,51 24,44" fill="#1EA1B8"/>
                             <polygon points="39,31 54,24 54,44 39,51" fill="#137C91"/>
-                            <!-- حرف L ذهبي كهرماني يساري -->
                             <polygon points="55,10 66,5 77,10 66,15" fill="#FFC352"/>
                             <polygon points="55,10 66,15 66,67 55,62" fill="#F5A623"/>
                             <polygon points="66,15 77,10 77,62 66,67" fill="#D98A1C"/>
                             <polygon points="24,62 55,48 66,53 35,67" fill="#FFC352"/>
                             <polygon points="24,62 35,67 35,84 24,79" fill="#F5A623"/>
                             <polygon points="35,67 66,53 66,70 35,84" fill="#C47712"/>
-                            <!-- حرف L سماوي يميني -->
                             <polygon points="75,22 86,17 97,22 86,27" fill="#46C2D6"/>
                             <polygon points="75,22 86,27 86,75 75,70" fill="#1EA1B8"/>
                             <polygon points="86,27 97,22 97,70 86,75" fill="#137C91"/>
                             <polygon points="75,70 112,53 123,58 86,75" fill="#46C2D6"/>
                             <polygon points="75,70 86,75 86,93 75,88" fill="#1EA1B8"/>
                             <polygon points="86,75 123,58 123,76 86,93" fill="#0F6375"/>
-                            <!-- مكعب ذهبي كهرماني يميني -->
                             <polygon points="94,28 109,21 124,28 109,35" fill="#FFC352"/>
                             <polygon points="94,28 109,35 109,55 94,48" fill="#F5A623"/>
                             <polygon points="109,35 124,28 124,48 109,55" fill="#D98A1C"/>
@@ -116,8 +111,15 @@
                 </div>
             </a>
 
-            <!-- حقل بحث فوري في المنتصف للوصول السريع للأصناف -->
-            <!-- زر سلة الاستفسارات الجانبية + أداة معاينة/رفع الشعار اختيارياً -->
+            <div class="hidden md:block flex-1 max-w-md">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="header-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
+                </div>
+            </div>
+
             <div class="flex items-center gap-2 shrink-0">
                 <label title="معاينة صورة الشعار محلياً دون رفع" class="cursor-pointer px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200/80">
                     <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -137,7 +139,6 @@
             </div>
         </div>
 
-        <!-- شريط بحث للجوال يظهر مباشرة أسفل الهيدر -->
         <div class="md:hidden px-4 pb-3">
             <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -148,9 +149,7 @@
         </div>
     </header>
 
-    <!-- ==================== 3. الأصناف والكتالوج مباشرة في بداية الصفحة ==================== -->
     <main id="catalog-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16">
-        <!-- ترويسة مدمجة للأصناف + عداد النتائج -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
             <div>
                 <div class="inline-flex items-center gap-2 text-xs font-bold text-accent bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full mb-2">
@@ -166,7 +165,6 @@
             </div>
         </div>
 
-        <!-- شريط فئات الأصناف التفاعلي (Pills) -->
         <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7">
             <button data-category="all" class="cat-pill active shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-ink text-white shadow-sm transition-all">جميع الأصناف</button>
             <button data-category="divided" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أصناف مقسمة</button>
@@ -177,11 +175,9 @@
             <button data-category="cups" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أكواب</button>
         </div>
 
-        <!-- شبكة بطاقات المنتجات (تُبنى ديناميكياً عبر JavaScript) -->
         <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></section>
     </main>
 
-    <!-- ==================== 4. فروع المبيعات والتواصل الإقليمي ==================== -->
     <section id="branches" class="bg-white border-t border-slate-200 py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -196,7 +192,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <!-- جدة -->
                 <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-bold text-amberline bg-amber-50 px-2.5 py-0.5 rounded-full">المقر الرئيسي</span>
@@ -208,7 +203,6 @@
                         <a href="https://wa.me/966532863251" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
                     </div>
                 </div>
-                <!-- الرياض -->
                 <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الوسطى</span>
@@ -220,7 +214,6 @@
                         <a href="https://wa.me/966539135925" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
                     </div>
                 </div>
-                <!-- الدمام -->
                 <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشرقية</span>
@@ -232,7 +225,6 @@
                         <a href="https://wa.me/966559366833" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
                     </div>
                 </div>
-                <!-- المدينة المنورة -->
                 <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الغربية</span>
@@ -244,7 +236,6 @@
                         <a href="https://wa.me/966539135516" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
                     </div>
                 </div>
-                <!-- تبوك -->
                 <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشمالية</span>
@@ -260,7 +251,6 @@
         </div>
     </section>
 
-    <!-- ==================== 5. نموذج التواصل وطلبات الجملة ==================== -->
     <section id="contact" class="bg-canvas border-t border-slate-200 py-14">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
@@ -278,7 +268,6 @@
         </div>
     </section>
 
-    <!-- ==================== 6. الفوتر ==================== -->
     <footer class="bg-charcoal text-slate-300 py-7 text-xs border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
@@ -300,7 +289,6 @@
         </div>
     </footer>
 
-    <!-- ==================== 7. سلة الاستفسارات الجانبية ==================== -->
     <div id="cart-backdrop" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
     <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full drawer-transition flex flex-col">
         <div class="p-5 bg-ink text-white flex items-center justify-between">
@@ -317,19 +305,16 @@
                 <span id="cart-total-qty" class="text-lg font-black text-accent">0</span>
             </div>
             <button id="send-whatsapp-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-40">
-                إرسال الطلب عبر واتساب (0559000473)
+                إرسال الطلب عبر واتساب (0535966567)
             </button>
         </div>
     </aside>
 
-    <!-- إشعار منبثق (Toast) -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-3 rounded-xl shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
         <span id="toast-msg">تمت الإضافة</span>
     </div>
 
-    <!-- ==================== 8. منطق JavaScript للكتالوج والسلة والبحث ==================== -->
     <script>
-        // دوال إدارة شعار JOODY PACK (تحميل صورة محلية logo.jpg مع الرجوع الفوري لـ SVG ومعاينة فورية)
         function handleLogoImageLoad(imgEl) {
             const svgWrap = document.getElementById('brand-logo-svg-wrap');
             imgEl.classList.remove('hidden');
@@ -362,7 +347,6 @@
             }
         }
 
-        // قائمة المنتجات الفعلية لمصنع جودي باك مرتبة حسب الفئات
         const products = [
             { id: 1, name: 'صحن ألمنيوم مقسم (3 خانات)', category: 'divided', spec: '22×17 سم • مقاوم للحرارة', desc: 'فواصل متينة لحفظ الوجبات الرئيسية والسلطات دون اختلاط.' },
             { id: 2, name: 'صحن ألمنيوم مقسم (2 خانة)', category: 'divided', spec: '22×17 سم • للمطاعم والإعاشة', desc: 'مثالي لوجبات الغداء والتوصيل مع غطاء محكم.' },
@@ -374,12 +358,10 @@
             { id: 8, name: 'أكواب ورقية للمشروبات الساخنة', category: 'cups', spec: '8 أونص • عازل للحرارة', desc: 'مناسبة للمقاهي، الفنادق، المكاتب، والاستخدام اليومي.' }
         ];
 
-        // حالة التطبيق (السلة، الفئة النشطة، نص البحث)
         let cart = [];
         let activeCategory = 'all';
         let searchQuery = '';
 
-        // رسومات SVG نظيفة لكل فئة تغليف
         function getProductSVG(category) {
             const map = {
                 divided: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M12 34 L108 34 L96 78 L24 78 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><rect x="8" y="27" width="104" height="9" rx="3" fill="#F1F5F9" stroke="#64748B"/><line x1="60" y1="36" x2="60" y2="77" stroke="#0F172A" stroke-width="2.5"/><line x1="60" y1="56" x2="100" y2="56" stroke="#0F172A" stroke-width="2.5"/></svg>`,
@@ -392,7 +374,6 @@
             return map[category] || map.rectangular;
         }
 
-        // رسم بطاقات المنتجات وتحديث عداد النتائج
         const gridEl = document.getElementById('products-grid');
         const countEl = document.getElementById('results-count');
         const resetBtn = document.getElementById('reset-filters-btn');
@@ -430,7 +411,6 @@
             `).join('');
         }
 
-        // ربط أزرار الفئات
         document.querySelectorAll('.cat-pill').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.cat-pill').forEach(b => {
@@ -444,23 +424,22 @@
             });
         });
 
-        // مزامنة البحث بين سطح المكتب والجوال
         function syncSearch(val) {
             searchQuery = val;
-            document.getElementById('header-search').value = val;
-            document.getElementById('mobile-search').value = val;
+            const headerInput = document.getElementById('header-search');
+            const mobileInput = document.getElementById('mobile-search');
+            if (headerInput) headerInput.value = val;
+            if (mobileInput) mobileInput.value = val;
             renderProducts();
         }
-        document.getElementById('header-search').addEventListener('input', e => syncSearch(e.target.value));
-        document.getElementById('mobile-search').addEventListener('input', e => syncSearch(e.target.value));
+        document.getElementById('header-search')?.addEventListener('input', e => syncSearch(e.target.value));
+        document.getElementById('mobile-search')?.addEventListener('input', e => syncSearch(e.target.value));
 
-        // إعادة ضبط الفلاتر والبحث
         resetBtn.addEventListener('click', () => {
             syncSearch('');
             document.querySelector('.cat-pill[data-category="all"]').click();
         });
 
-        // إشعار منبثق
         let toastTimer;
         function showToast(msg) {
             const t = document.getElementById('toast');
@@ -470,7 +449,6 @@
             toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2200);
         }
 
-        // إدارة سلة الاستفسارات
         function addToCart(id) {
             const p = products.find(x => x.id === id);
             const ex = cart.find(x => x.id === id);
@@ -516,15 +494,13 @@
             `).join('');
         }
 
-        // إرسال الطلب إلى واتساب
         document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
             if (!cart.length) return;
-            const lines = cart.map(i => `• ${i.name} (الكمية: ${i.qty})`).join('%0A');
-            const msg = `السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:%0A${lines}`;
-            window.open(`https://wa.me/966559000473?text=${msg}`, '_blank');
+            const lines = cart.map(i => `• ${i.name} (الكمية: ${i.qty})`).join('\n');
+            const msg = `السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:\n${lines}`;
+            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         });
 
-        // فتح وإغلاق السلة الجانبية
         const drawer = document.getElementById('cart-drawer');
         const backdrop = document.getElementById('cart-backdrop');
         document.getElementById('open-cart-btn').addEventListener('click', () => {
@@ -540,14 +516,25 @@
         document.getElementById('close-cart-btn').addEventListener('click', closeCart);
         backdrop.addEventListener('click', closeCart);
 
-        // إرسال نموذج التواصل
         document.getElementById('contact-form').addEventListener('submit', e => {
             e.preventDefault();
+            const inputs = e.target.querySelectorAll('input, textarea');
+            const nameOrCompany = (inputs[0]?.value || '').trim();
+            const contactInfo = (inputs[1]?.value || '').trim();
+            const details = (inputs[2]?.value || '').trim();
+
+            const msg = [
+                'السلام عليكم مصنع جودي باك، طلب عرض سعر / تواصل مباشر:',
+                `• الاسم / المنشأة: ${nameOrCompany}`,
+                `• التواصل: ${contactInfo}`,
+                `• التفاصيل: ${details}`
+            ].join('\n');
+
+            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             e.target.reset();
-            showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+            showToast('تم فتح واتساب لإرسال طلبك بنجاح.');
         });
 
-        // تشغيل العرض الأولي
         renderProducts();
         updateCartUI();
     </script>
