@@ -1,610 +1,555 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!-- تحديد اللغة العربية واتجاه العرض من اليمين إلى اليسار (RTL) مع تفعيل التمرير السلس -->
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
+    <!-- ترميز الأحرف لدعم العربية بشكل مثالي -->
     <meta charset="UTF-8">
+    <!-- ضبط التجاوب مع شاشات الجوال والأجهزة اللوحية وسطح المكتب -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اختبار المراجعة الشامل | علوم الأرض والفضاء</title>
-    <!-- استدعاء Tailwind CSS -->
+    <!-- عنوان الصفحة في المتصفح -->
+    <title>جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف</title>
+
+    <!-- استدعاء مكتبة Tailwind CSS عبر CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- خط Tajawal من Google Fonts -->
+
+    <!-- استدعاء خطي Cairo و IBM Plex Sans Arabic لجمالية عصرية ووضوح عالٍ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- إعدادات Tailwind لدعم الوضع الليلي والألوان المخصصة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- تخصيص الألوان والخطوط في Tailwind CSS لتتوافق مع هوية JOODY PACK (كهرماني ذهبي + سماوي بترولي) -->
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        tajawal: ['Tajawal', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                        body: ['IBM Plex Sans Arabic', 'sans-serif'],
                     },
                     colors: {
-                        space: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            800: '#075985',
-                            900: '#0c4a6e',
-                            950: '#082f49',
-                        }
+                        ink: '#0F172A',          // كحلي داكن للنصوص والعناوين الرئيسية
+                        charcoal: '#242729',     // خلفية داكنة مطابقة لصورة شعار JOODY PACK
+                        muted: '#475569',        // رمادي للنصوص الثانوية
+                        canvas: '#F8FAFC',       // خلفية نظيفة وعصرية
+                        accent: '#137C91',       // سماوي بترولي مستخرج من الشعار
+                        cyanbrand: '#1EA1B8',    // سماوي فاتح للشعار
+                        amberline: '#D98A1C',    // كهرماني داكن للشعار
+                        goldbrand: '#F5A623',    // ذهبي كهرماني للشعار
                     }
                 }
             }
         }
     </script>
+
+    <!-- تنسيقات CSS مخصصة للحركة، الشفافية، وشريط التمرير -->
     <style>
+        /* إعداد الخط الأساسي والخلفية */
         body {
-            font-family: 'Tajawal', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
         }
-        /* تأثيرات بطاقة المصطلحات (Flip Card) */
-        .perspective {
-            perspective: 1000px;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-        .flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 1rem;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
-        /* إخفاء شريط التمرير مع إبقاء التمرير فعال */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
-    <!-- الشريط العلوي (Header) -->
-    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-tight">علوم الأرض والفضاء</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">اختبار المراجعة الشامل التفاعلي</p>
-                </div>
-            </div>
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- زر الوضع الليلي -->
-                <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تغيير المظهر">
-                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        /* شريط تنقل زجاجي خفيف */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* حركة انزلاق السلة الجانبية */
+        .drawer-transition {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+            <!-- هوية مصنع جودي باك (شعار ثلاثي الأبعاد SVG + دعم صورة محلية logo.jpg مع بديل تلقائي) -->
+            <a href="#catalog-top" class="flex items-center gap-3 shrink-0 group">
+                <div class="relative h-12 min-w-[146px] px-2.5 rounded-xl bg-charcoal border border-slate-700/80 flex items-center justify-center gap-2 shadow-sm overflow-hidden group-hover:border-goldbrand/70 transition-colors">
+                    <!-- slot صورة الشعار المحلية (تظهر تلقائياً إذا وُجد ملف logo.jpg بجانب index.html) -->
+                    <img
+                        id="brand-logo-img"
+                        src="logo.jpg"
+                        alt="شعار جودي باك JOODY PACK"
+                        class="hidden h-9 w-auto object-contain"
+                        onload="handleLogoImageLoad(this)"
+                        onerror="handleLogoImageError(this)"
+                    />
+                    <!-- المكون البديل/الأساسي: شعار JOODY PACK الهندسي ثلاثي الأبعاد (SVG) -->
+                    <span id="brand-logo-svg-wrap" class="flex items-center gap-2">
+                        <svg class="w-10 h-9 shrink-0" viewBox="0 0 132 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- مكعب سماوي يساري (Isometric Cyan Cube) -->
+                            <polygon points="24,24 39,17 54,24 39,31" fill="#46C2D6"/>
+                            <polygon points="24,24 39,31 39,51 24,44" fill="#1EA1B8"/>
+                            <polygon points="39,31 54,24 54,44 39,51" fill="#137C91"/>
+                            <!-- حرف L ذهبي كهرماني يساري -->
+                            <polygon points="55,10 66,5 77,10 66,15" fill="#FFC352"/>
+                            <polygon points="55,10 66,15 66,67 55,62" fill="#F5A623"/>
+                            <polygon points="66,15 77,10 77,62 66,67" fill="#D98A1C"/>
+                            <polygon points="24,62 55,48 66,53 35,67" fill="#FFC352"/>
+                            <polygon points="24,62 35,67 35,84 24,79" fill="#F5A623"/>
+                            <polygon points="35,67 66,53 66,70 35,84" fill="#C47712"/>
+                            <!-- حرف L سماوي يميني -->
+                            <polygon points="75,22 86,17 97,22 86,27" fill="#46C2D6"/>
+                            <polygon points="75,22 86,27 86,75 75,70" fill="#1EA1B8"/>
+                            <polygon points="86,27 97,22 97,70 86,75" fill="#137C91"/>
+                            <polygon points="75,70 112,53 123,58 86,75" fill="#46C2D6"/>
+                            <polygon points="75,70 86,75 86,93 75,88" fill="#1EA1B8"/>
+                            <polygon points="86,75 123,58 123,76 86,93" fill="#0F6375"/>
+                            <!-- مكعب ذهبي كهرماني يميني -->
+                            <polygon points="94,28 109,21 124,28 109,35" fill="#FFC352"/>
+                            <polygon points="94,28 109,35 109,55 94,48" fill="#F5A623"/>
+                            <polygon points="109,35 124,28 124,48 109,55" fill="#D98A1C"/>
+                        </svg>
+                        <span class="flex flex-col leading-none text-right">
+                            <span class="text-[11px] font-black tracking-wider text-white font-heading">JOODY PACK</span>
+                            <span class="text-[10px] font-bold text-goldbrand mt-0.5">جودي باك</span>
+                        </span>
+                    </span>
+                </div>
+                <div class="hidden sm:block leading-tight">
+                    <div class="text-base font-black font-heading text-ink">مصنع جودي الدولي</div>
+                    <div class="text-[11px] font-semibold text-muted">للتصنيع والتعبئة والتغليف</div>
+                </div>
+            </a>
+
+            <!-- حقل بحث فوري في المنتصف للوصول السريع للأصناف -->
+            <!-- زر سلة الاستفسارات الجانبية + أداة معاينة/رفع الشعار اختيارياً -->
+            <div class="flex items-center gap-2 shrink-0">
+                <label title="معاينة صورة الشعار محلياً دون رفع" class="cursor-pointer px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200/80">
+                    <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
                     </svg>
-                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    <span class="hidden lg:inline">تغيير الشعار</span>
+                    <input id="logo-upload-input" type="file" accept="image/*" class="hidden" onchange="previewUploadedLogo(this)" />
+                </label>
+
+                <button id="open-cart-btn" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-sm font-bold transition-colors shadow-sm">
+                    <svg class="w-4 h-4 text-goldbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
-                </button>
-                <!-- زر إنهاء الاختبار -->
-                <button onclick="showFinalResult()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-sm font-bold shadow-sm transition">
-                    النتيجة النهائية
+                    <span>سلة الطلب</span>
+                    <span id="cart-badge" class="bg-goldbrand text-ink text-xs font-black min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
                 </button>
             </div>
         </div>
 
-        <!-- شريط التقدم (Progress Bar) -->
-        <div class="max-w-5xl mx-auto px-4 pb-3">
-            <div class="flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5">
-                <span id="progressText">التقدم: 0 من 35 سؤالاً مقيمًا</span>
-                <span id="scoreBadge" class="text-sky-600 dark:text-sky-400 font-bold">الدرجة الحالية: 0 / 35</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div id="progressBar" class="h-full bg-gradient-to-l from-sky-400 to-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+        <!-- شريط بحث للجوال يظهر مباشرة أسفل الهيدر -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input id="mobile-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
             </div>
         </div>
-
-        <!-- شريط التبويبات للتنقل -->
-        <nav class="max-w-5xl mx-auto px-4 overflow-x-auto no-scrollbar">
-            <div class="flex gap-2 pb-2 min-w-max">
-                <button onclick="switchTab('mcq')" id="tab-mcq" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm">
-                    1. اختيار من متعدد (20)
-                </button>
-                <button onclick="switchTab('tf')" id="tab-tf" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    2. صح وخطأ (10)
-                </button>
-                <button onclick="switchTab('terms')" id="tab-terms" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    3. المصطلحات (7)
-                </button>
-                <button onclick="switchTab('matching')" id="tab-matching" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    4. سؤال التوصيل (5)
-                </button>
-                <button onclick="switchTab('volcano')" id="tab-volcano" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
-                    5. مقارنة البراكين
-                </button>
-            </div>
-        </nav>
     </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
-
-        <!-- 1. قسم الاختيار من متعدد -->
-        <section id="section-mcq" class="tab-section space-y-4">
-            <div class="bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
-                <div>
-                    <h2 class="text-lg font-bold text-sky-900 dark:text-sky-200">أولاً: الاختيار من متعدد</h2>
-                    <p class="text-sm text-sky-700 dark:text-sky-300/80">اختر الإجابة الصحيحة لكل سؤال ليتم التصحيح فوراً.</p>
+    <!-- ==================== 3. الأصناف والكتالوج مباشرة في بداية الصفحة ==================== -->
+    <main id="catalog-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16">
+        <!-- ترويسة مدمجة للأصناف + عداد النتائج -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-accent bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full mb-2">
+                    <span>Food-Grade</span>
+                    <span>•</span>
+                    <span>توريد مباشر من المصنع</span>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-sky-600 dark:text-sky-400 shadow-sm">20 سؤالاً</span>
+                <h1 class="text-2xl sm:text-3xl font-black font-heading text-ink">الأصناف والمنتجات</h1>
             </div>
-            <div id="mcqContainer" class="grid gap-4"></div>
-        </section>
-
-        <!-- 2. قسم صح وخطأ -->
-        <section id="section-tf" class="tab-section hidden space-y-4">
-            <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
-                <div>
-                    <h2 class="text-lg font-bold text-indigo-900 dark:text-indigo-200">ثانياً: صح أم خطأ</h2>
-                    <p class="text-sm text-indigo-700 dark:text-indigo-300/80">حدد صحة العبارة. عند اختيار "خطأ" أو الإجابة الخاطئة سيظهر التصحيح العلمي.</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-indigo-600 dark:text-indigo-400 shadow-sm">10 أسئلة</span>
-            </div>
-            <div id="tfContainer" class="grid gap-4"></div>
-        </section>
-
-        <!-- 3. قسم المصطلحات (بطاقات تفاعلية) -->
-        <section id="section-terms" class="tab-section hidden space-y-4">
-            <div class="bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
-                <div>
-                    <h2 class="text-lg font-bold text-teal-900 dark:text-teal-200">ثالثاً: بطاقات المصطلحات العلمية</h2>
-                    <p class="text-sm text-teal-700 dark:text-teal-300/80">اضغط على أي بطاقة لقلبها وإظهار المصطلح العلمي المناسب للتعريف.</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-teal-600 dark:text-teal-400 shadow-sm">7 مصطلحات</span>
-            </div>
-            <div id="termsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- 4. قسم التوصيل (صلي) -->
-        <section id="section-matching" class="tab-section hidden space-y-4">
-            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-3">
-                <div>
-                    <h2 class="text-lg font-bold text-amber-900 dark:text-amber-200">رابعاً: سؤال التوصيل (صلي)</h2>
-                    <p class="text-sm text-amber-700 dark:text-amber-300/80">اختر المصطلح المناسب لكل عبارة من القائمة المنسدلة للتأكد من إجابتك.</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-bold text-amber-600 dark:text-amber-400 shadow-sm">5 عبارات</span>
-            </div>
-            <div class="bg-blue-50 dark:bg-slate-800/70 border border-blue-200 dark:border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-blue-800 dark:text-blue-200">
-                <strong>ملاحظة علمية:</strong> في ورقة المراجعة الأصلية كُتبت "اللزوجة" بجانب عبارة مقاومة المواد للخدش، ولكن الإجابة العلمية الصحيحة هي <strong>القساوة</strong> وقد تم اعتمادها هنا.
-            </div>
-            <div id="matchingContainer" class="grid gap-4"></div>
-        </section>
-
-        <!-- 5. قسم مقارنة البراكين -->
-        <section id="section-volcano" class="tab-section hidden space-y-4">
-            <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-4">
-                <h2 class="text-lg font-bold text-rose-900 dark:text-rose-200">خامساً: مقارنة بين البراكين المخروطية والدرعية</h2>
-                <p class="text-sm text-rose-700 dark:text-rose-300/80">راجع الفروق الأساسية بين نوعي البراكين بسهولة عبر الجدول التفاعلي التالي.</p>
-            </div>
-
-            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-right border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border-b border-slate-200 dark:border-slate-700">
-                                <th class="p-4 font-bold text-sm sm:text-base">وجه المقارنة</th>
-                                <th class="p-4 font-bold text-sm sm:text-base text-rose-600 dark:text-rose-400">البراكين المخروطية</th>
-                                <th class="p-4 font-bold text-sm sm:text-base text-sky-600 dark:text-sky-400">البراكين الدرعية</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-sm sm:text-base">
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">الحجم</td>
-                                <td class="p-4">أصغر الأنواع</td>
-                                <td class="p-4">أضخم الأنواع</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">شدة الثوران</td>
-                                <td class="p-4">عنيفة</td>
-                                <td class="p-4">هادئة</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">الشكل</td>
-                                <td class="p-4">شديدة الانحدار</td>
-                                <td class="p-4">قليلة الانحدار</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                                <td class="p-4 font-bold text-slate-700 dark:text-slate-300">مثال</td>
-                                <td class="p-4">مدينة العيص</td>
-                                <td class="p-4">جبل الملساء</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- نافذة النتيجة النهائية (Modal) -->
-    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-center transform transition-all">
-            <div id="resultIcon" class="w-20 h-20 mx-auto mb-4 rounded-full bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-4xl">
-                🏆
-            </div>
-            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-1">نتيجتك في الاختبار</h3>
-            <p id="resultMessage" class="text-slate-600 dark:text-slate-400 text-sm mb-5">ممتاز! واصل المراجعة والتفوق.</p>
-
-            <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-4 mb-6">
-                <div class="text-4xl font-extrabold text-sky-600 dark:text-sky-400 mb-1" id="finalScoreText">0 / 35</div>
-                <div class="text-xs font-medium text-slate-500 dark:text-slate-400" id="finalPercentText">النسبة المئوية: 0%</div>
-                <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 text-xs">
-                    <div>
-                        <div class="font-bold text-slate-700 dark:text-slate-200">الاختيارات</div>
-                        <div id="resMcq" class="text-sky-600 dark:text-sky-400 font-bold">0/20</div>
-                    </div>
-                    <div>
-                        <div class="font-bold text-slate-700 dark:text-slate-200">صح وخطأ</div>
-                        <div id="resTf" class="text-indigo-600 dark:text-indigo-400 font-bold">0/10</div>
-                    </div>
-                    <div>
-                        <div class="font-bold text-slate-700 dark:text-slate-200">التوصيل</div>
-                        <div id="resMatch" class="text-amber-600 dark:text-amber-400 font-bold">0/5</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex gap-3">
-                <button onclick="resetQuiz()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
-                    إعادة المحاولة
-                </button>
-                <button onclick="closeResultModal()" class="flex-1 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition">
-                    إغلاق
-                </button>
+            <div class="flex items-center gap-3 text-sm text-muted">
+                <span id="results-count" class="font-semibold text-ink">عرض جميع الأصناف</span>
+                <button id="reset-filters-btn" class="hidden text-accent hover:underline font-semibold">إعادة ضبط</button>
             </div>
         </div>
-    </div>
 
-    <!-- تذييل الصفحة -->
-    <footer class="mt-auto py-5 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-        تم تصميم الموقع لمراجعة مادة علوم الأرض والفضاء • جميع الحقوق محفوظة للتعليم التفاعلي
+        <!-- شريط فئات الأصناف التفاعلي (Pills) -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7">
+            <button data-category="all" class="cat-pill active shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-ink text-white shadow-sm transition-all">جميع الأصناف</button>
+            <button data-category="divided" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أصناف مقسمة</button>
+            <button data-category="rectangular" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أصناف مستطيلة</button>
+            <button data-category="round" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أصناف دائرية</button>
+            <button data-category="serving" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">صحون السرفيس</button>
+            <button data-category="foil" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">رولات القصدير</button>
+            <button data-category="cups" class="cat-pill shrink-0 px-4 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-accent hover:text-accent transition-all">أكواب</button>
+        </div>
+
+        <!-- شبكة بطاقات المنتجات (تُبنى ديناميكياً عبر JavaScript) -->
+        <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></section>
+    </main>
+
+    <!-- ==================== 4. فروع المبيعات والتواصل الإقليمي ==================== -->
+    <section id="branches" class="bg-white border-t border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-accent">التغطية الجغرافية</span>
+                    <h2 class="text-2xl sm:text-3xl font-black font-heading text-ink mt-1">فروع المبيعات وأرقام التواصل</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <a href="mailto:info@joodypack.sa" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink font-semibold">info@joodypack.sa</a>
+                    <a href="mailto:sales@joodypack.sa" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink font-semibold">sales@joodypack.sa</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <!-- جدة -->
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-amberline bg-amber-50 px-2.5 py-0.5 rounded-full">المقر الرئيسي</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">جدة</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0532863251 - 0530232337</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:0532863251" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
+                        <a href="https://wa.me/966532863251" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
+                    </div>
+                </div>
+                <!-- الرياض -->
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الوسطى</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">الرياض</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135925</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:0539135925" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
+                        <a href="https://wa.me/966539135925" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
+                    </div>
+                </div>
+                <!-- الدمام -->
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشرقية</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">الدمام</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0559366833</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:0559366833" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
+                        <a href="https://wa.me/966559366833" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
+                    </div>
+                </div>
+                <!-- المدينة المنورة -->
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الغربية</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">المدينة المنورة</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135516</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:0539135516" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
+                        <a href="https://wa.me/966539135516" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
+                    </div>
+                </div>
+                <!-- تبوك -->
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشمالية</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">تبوك</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135516</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:0539135516" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
+                        <a href="https://wa.me/966539135516" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. نموذج التواصل وطلبات الجملة ==================== -->
+    <section id="contact" class="bg-canvas border-t border-slate-200 py-14">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                <h2 class="text-2xl font-black font-heading text-ink mb-2">طلب عرض سعر أو تواصل مباشر</h2>
+                <p class="text-sm text-muted mb-6">للعقود السنوية والكميات الخاصة، أرسل بياناتك وسيتواصل معك فريق المبيعات.</p>
+                <form id="contact-form" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <input type="text" required placeholder="الاسم أو اسم المنشأة" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
+                        <input type="text" required placeholder="رقم الجوال / البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
+                    </div>
+                    <textarea rows="3" required placeholder="اكتب الأصناف والكميات المطلوبة..." class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm resize-none"></textarea>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-accent text-white font-bold text-sm transition-colors">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. الفوتر ==================== -->
+    <footer class="bg-charcoal text-slate-300 py-7 text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span id="footer-logo-slot" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-ink/80 border border-slate-700">
+                    <svg class="w-6 h-5 shrink-0" viewBox="0 0 132 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon points="24,24 39,17 54,24 39,31" fill="#46C2D6"/>
+                        <polygon points="24,24 39,31 39,51 24,44" fill="#1EA1B8"/>
+                        <polygon points="55,10 66,5 77,10 66,15" fill="#FFC352"/>
+                        <polygon points="55,10 66,15 66,67 55,62" fill="#F5A623"/>
+                        <polygon points="75,22 86,17 97,22 86,27" fill="#46C2D6"/>
+                        <polygon points="75,70 112,53 123,58 86,75" fill="#137C91"/>
+                        <polygon points="94,28 109,21 124,28 109,35" fill="#F5A623"/>
+                    </svg>
+                    <span class="font-black tracking-wider text-white font-heading">JOODY PACK</span>
+                </span>
+                <span>جميع الحقوق محفوظة © مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
+            </div>
+            <span>جدة الصناعية الثالثة، 22772 • السبت – الخميس (10 ص – 5 م)</span>
+        </div>
     </footer>
 
+    <!-- ==================== 7. سلة الاستفسارات الجانبية ==================== -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full drawer-transition flex flex-col">
+        <div class="p-5 bg-ink text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-goldbrand"></span>
+                <h3 class="text-base font-black font-heading">سلة الاستفسارات — JOODY PACK</h3>
+            </div>
+            <button id="close-cart-btn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200" aria-label="إغلاق">✕</button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="p-5 border-t border-slate-200 bg-canvas space-y-3">
+            <div class="flex items-center justify-between text-sm font-bold text-ink">
+                <span>إجمالي القطع/الكميات:</span>
+                <span id="cart-total-qty" class="text-lg font-black text-accent">0</span>
+            </div>
+            <button id="send-whatsapp-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-40">
+                إرسال الطلب عبر واتساب (0559000473)
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-5 py-3 rounded-xl shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        <span id="toast-msg">تمت الإضافة</span>
+    </div>
+
+    <!-- ==================== 8. منطق JavaScript للكتالوج والسلة والبحث ==================== -->
     <script>
-        // --- بيانات الأسئلة ---
-        const mcqData = [
-            { q: "العلم المعني بدراسة الأجرام السماوية:", options: ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"], correct: 0 },
-            { q: "عبارة عن مجموعات هائلة من النجوم والغاز والغبار المرتبطة ببعضها بفعل الجاذبية:", options: ["المجرات", "السحب", "الكواكب", "النجوم"], correct: 0 },
-            { q: "أي النجوم هي الأسخن؟", options: ["النجوم الصفراء", "النجوم الزرقاء", "النجوم الحمراء", "النجوم البرتقالية"], correct: 1 },
-            { q: "أن الخط الوهمي الواصل بين الكوكب والشمس يرسم مساحات متساوية في أزمنة متساوية، قانون:", options: ["كبلر الأول", "كبلر الثاني", "كبلر الثالث", "الجذب لنيوتن"], correct: 1 },
-            { q: "مدار يقع على ارتفاع أقل من 2000 كيلو، هو المدار الأرضي:", options: ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"], correct: 0 },
-            { q: "جسم صلب تترتب فيه الذرات بنمط متكرر:", options: ["السكر", "البلورة", "المعدن", "الألماس الصناعي"], correct: 1 },
-            { q: "مقياس قابلية المعدن للخدش:", options: ["القساوة", "المخدش", "اللون", "البريق"], correct: 0 },
-            { q: "لون مسحوق المعدن هو:", options: ["القساوة", "المخدش", "اللون", "البريق"], correct: 1 },
-            { q: "مقياس الكثافة الأكثر استخدامًا من الجيولوجي:", options: ["المخدش", "القساوة", "اللون", "الوزن النوعي"], correct: 3 },
-            { q: "أي العناصر الآتية أكثر شيوعًا في القشرة الأرضية؟", options: ["الصوديوم", "الحديد", "السيليكون", "الكربون"], correct: 2 },
-            { q: "صهارة تتدفق على سطح الأرض:", options: ["اللابة", "الصهارة", "البركان", "الماء"], correct: 0 },
-            { q: "عملية تصلب بلورات المعادن وانفصالها:", options: ["الانصهار الكلي", "الانصهار الجزئي", "التبلور الكلي", "التبلور الجزئي"], correct: 3 },
-            { q: "أي العوامل الآتية لا يؤثر في تكون الصهارة؟", options: ["الحجم", "درجة الحرارة", "الضغط", "المكونات المعدنية"], correct: 0 },
-            { q: "ما المصطلح الذي يصف الصخور النارية التي تتبلور داخل الأرض؟", options: ["اللابة", "الصهارة", "الجوفية", "السطحية"], correct: 2 },
-            { q: "ما الراسب الفتاتي الذي حجم حبيباته أصغر فيما يأتي؟", options: ["الرمل", "الطين", "الحصى", "حجر الطمي"], correct: 1 },
-            { q: "من أدلة فاجنر على الانجراف القاري:", options: ["التكوينات الصخرية", "الأحافير", "المناخ القديم", "جميع ما سبق"], correct: 3 },
-            { q: "جهاز قياس المغناطيسية يستعمل لدراسة:", options: ["قوة الزلازل", "مكونات الصخور", "صلابة الصخور", "قاع المحيط"], correct: 3 },
-            { q: "عندما تبدأ القشرة القارية في الانفصال إلى أجزاء طولية تتشكل:", options: ["الزلازل", "البراكين", "حفرة الانهدام", "الفيضانات"], correct: 2 },
-            { q: "من المعالم التي لا توجد عند الحدود المتقاربة:", options: ["ظهر المحيط", "سلسلة جبال مطوية", "أخدود بحري عميق", "قوس جزر بركاني"], correct: 0 },
-            { q: "ما نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة؟", options: ["الدرعي", "المركب", "المخروطي", "الطفوح"], correct: 1 }
-        ];
-
-        const tfData = [
-            { q: "اللابة المتصلبة والقطع الصخرية التي تقذفها البراكين أثناء ثورانها تسمى المقذوفات الصلبة.", correct: true, correction: "" },
-            { q: "تتصخر الرسوبيات بعمليتين التراص والسمنتة.", correct: true, correction: "" },
-            { q: "يتعين كل نوع من حدود الصفائح بمعالم جيولوجية محددة.", correct: true, correction: "" },
-            { q: "درجة الحرارة والضغط ووجود الماء عوامل لا تؤثر في تشكل الصخور.", correct: false, correction: "التصحيح: تؤثر" },
-            { q: "شدة الزلزال هي مقياس للدمار الذي يحدثه الزلزال.", correct: true, correction: "" },
-            { q: "تتحرك الصفائح بسرعات واتجاهات مختلفة على سطح الأرض.", correct: true, correction: "" },
-            { q: "تتخصص المعادن المختلفة وتتبلور عند درجات حرارة متشابهة.", correct: false, correction: "التصحيح: مختلفة" },
-            { q: "الأحجار الكريمة معادن قيمة لندرتها وجمالها.", correct: true, correction: "" },
-            { q: "ينص قانون كبلر الثاني على أن الكواكب تدور حول الشمس بمدارات على شكل قطع ناقص وتقع الشمس في إحدى بؤرتيه.", correct: false, correction: "التصحيح: القانون الأول" },
-            { q: "يتيح مخطط التسلسل الرئيسي فهم دورات حياة النجم عند تحديد موضعه في المخطط.", correct: true, correction: "" }
-        ];
-
-        const termsData = [
-            { def: "الزمن المنقضي منذ حدوث الانفجار العظيم.", term: "عمر الكون" },
-            { def: "هي أنظمة مصممة ومهيأة للعمل في الفضاء، تختلف في أنواعها باختلاف مهامها.", term: "المركبات الفضائية" },
-            { def: "مادة صلبة غير عضوية، توجد في الطبيعة، لها تركيب كيميائي، وشكل بلوري ثابت.", term: "المعدن" },
-            { def: "معدن يمكن استخلاص فلز أو أكثر منه وتكون مجدية اقتصادياً.", term: "الخام" },
-            { def: "ترتب الصخور على هيئة طبقات أفقية.", term: "التطبق" },
-            { def: "هي كل ما يحفظ من بقايا أو آثار للمخلوقات عاشت في الماضي.", term: "الأحافير" },
-            { def: "خط وهمي على الخريطة يصل بين نقاط لها نفس العمر.", term: "خطوط تساوي العمر" }
-        ];
-
-        const matchingData = [
-            { q: "من أهم الخصائص الملاحظة في المعادن، ولكنها أقل الخصائص في التعرف عليها.", answer: "اللون" },
-            { q: "تسمى الخاصية الفيزيائية التي تصف مقاومة المواد للخدش.", answer: "القساوة" },
-            { q: "ينشأ عندما تتعرض مناطق واسعة من القشرة الأرضية للحرارة وضغط مرتفعين.", answer: "التحول الإقليمي" },
-            { q: "سلسلة جبلية ضخمة تمتد تحت الماء على طول قيعان المحيطات في جميع أنحاء الأرض.", answer: "ظهر المحيط" },
-            { q: "أول من اقترح فكرة حركة القارات العالم الألماني.", answer: "ألفريد فاجنر" }
-        ];
-
-        const matchingOptions = ["اللون", "القساوة", "التحول الإقليمي", "ظهر المحيط", "ألفريد فاجنر"];
-
-        // --- حالة الاختبار ---
-        let userMcq = {};
-        let userTf = {};
-        let userMatch = {};
-
-        // --- تهيئة المظهر (الوضع الليلي) ---
-        function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
+        // دوال إدارة شعار JOODY PACK (تحميل صورة محلية logo.jpg مع الرجوع الفوري لـ SVG ومعاينة فورية)
+        function handleLogoImageLoad(imgEl) {
+            const svgWrap = document.getElementById('brand-logo-svg-wrap');
+            imgEl.classList.remove('hidden');
+            if (svgWrap) svgWrap.classList.add('hidden');
         }
 
-        // --- التبديل بين التبويبات ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById('section-' + tabId).classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
-            });
-            const activeBtn = document.getElementById('tab-' + tabId);
-            activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm";
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function handleLogoImageError(imgEl) {
+            const svgWrap = document.getElementById('brand-logo-svg-wrap');
+            imgEl.classList.add('hidden');
+            if (svgWrap) svgWrap.classList.remove('hidden');
         }
 
-        // --- بناء أسئلة الاختيار من متعدد ---
-        function renderMcq() {
-            const container = document.getElementById('mcqContainer');
-            const letters = ['أ', 'ب', 'ج', 'د'];
-            container.innerHTML = mcqData.map((item, qIndex) => `
-                <div id="mcq-card-${qIndex}" class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-4 flex gap-2">
-                        <span class="w-7 h-7 shrink-0 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 flex items-center justify-center text-sm">${qIndex + 1}</span>
-                        <span>${item.q}</span>
-                    </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        ${item.options.map((opt, oIndex) => `
-                            <button id="mcq-${qIndex}-${oIndex}" onclick="selectMcq(${qIndex}, ${oIndex})"
-                                class="w-full text-right px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-sky-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition flex items-center gap-2.5">
-                                <span class="w-6 h-6 shrink-0 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-xs font-bold">${letters[oIndex]}</span>
-                                <span>${opt}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function selectMcq(qIndex, oIndex) {
-            if (userMcq[qIndex] !== undefined) return; // تم التصحيح مسبقاً
-            userMcq[qIndex] = oIndex;
-            const correct = mcqData[qIndex].correct;
-
-            mcqData[qIndex].options.forEach((_, idx) => {
-                const btn = document.getElementById(`mcq-${qIndex}-${idx}`);
-                btn.classList.add('cursor-default');
-                btn.classList.remove('hover:bg-sky-50', 'dark:hover:bg-slate-800');
-
-                if (idx === correct) {
-                    btn.className = "w-full text-right px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold text-sm flex items-center gap-2.5";
-                } else if (idx === oIndex && oIndex !== correct) {
-                    btn.className = "w-full text-right px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-bold text-sm flex items-center gap-2.5";
-                } else {
-                    btn.classList.add('opacity-50');
-                }
-            });
-            updateProgress();
-        }
-
-        // --- بناء أسئلة صح وخطأ ---
-        function renderTf() {
-            const container = document.getElementById('tfContainer');
-            container.innerHTML = tfData.map((item, qIndex) => `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base mb-4 flex gap-2">
-                        <span class="w-7 h-7 shrink-0 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-sm">${qIndex + 1}</span>
-                        <span>${item.q}</span>
-                    </h3>
-                    <div class="flex gap-3">
-                        <button id="tf-${qIndex}-true" onclick="selectTf(${qIndex}, true)"
-                            class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 font-bold text-sm transition">
-                            ✓ صح
-                        </button>
-                        <button id="tf-${qIndex}-false" onclick="selectTf(${qIndex}, false)"
-                            class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-bold text-sm transition">
-                            ✗ خطأ
-                        </button>
-                    </div>
-                    <div id="tf-feedback-${qIndex}" class="hidden mt-3 p-3 rounded-xl text-sm font-medium"></div>
-                </div>
-            `).join('');
-        }
-
-        function selectTf(qIndex, val) {
-            if (userTf[qIndex] !== undefined) return;
-            userTf[qIndex] = val;
-            const item = tfData[qIndex];
-            const isCorrect = val === item.correct;
-
-            const btnTrue = document.getElementById(`tf-${qIndex}-true`);
-            const btnFalse = document.getElementById(`tf-${qIndex}-false`);
-            const feedback = document.getElementById(`tf-feedback-${qIndex}`);
-
-            const selectedBtn = val ? btnTrue : btnFalse;
-            if (isCorrect) {
-                selectedBtn.className = "flex-1 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold text-sm";
-                feedback.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
-                feedback.textContent = item.correct ? "إجابة صحيحة!" : `إجابة صحيحة! ${item.correction}`;
-            } else {
-                selectedBtn.className = "flex-1 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold text-sm";
-                feedback.className = "mt-3 p-3 rounded-xl text-sm font-bold bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
-                feedback.textContent = item.correct ? "إجابة خاطئة. العبارة صحيحة." : `إجابة خاطئة. العبارة خاطئة، و${item.correction}`;
+        function previewUploadedLogo(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            try {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const imgEl = document.getElementById('brand-logo-img');
+                    if (!imgEl || !e.target || !e.target.result) return;
+                    imgEl.src = e.target.result;
+                    handleLogoImageLoad(imgEl);
+                    if (typeof showToast === 'function') {
+                        showToast('تمت معاينة شعار JOODY PACK بنجاح');
+                    }
+                };
+                reader.readAsDataURL(file);
+            } catch (err) {
+                console.error('تعذر معاينة الشعار:', err);
             }
-            feedback.classList.remove('hidden');
-            updateProgress();
         }
 
-        // --- بناء بطاقات المصطلحات ---
-        function renderTerms() {
-            const container = document.getElementById('termsContainer');
-            container.innerHTML = termsData.map((item, idx) => `
-                <div onclick="this.classList.toggle('flipped')" class="perspective h-44 cursor-pointer group">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-white dark:bg-slate-900 border-2 border-teal-200 dark:border-teal-800/70 p-4 shadow-sm group-hover:shadow-md transition">
-                            <span class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-2">التعريف (${idx + 1}) • اضغط للقلب</span>
-                            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">${item.def}</p>
+        // قائمة المنتجات الفعلية لمصنع جودي باك مرتبة حسب الفئات
+        const products = [
+            { id: 1, name: 'صحن ألمنيوم مقسم (3 خانات)', category: 'divided', spec: '22×17 سم • مقاوم للحرارة', desc: 'فواصل متينة لحفظ الوجبات الرئيسية والسلطات دون اختلاط.' },
+            { id: 2, name: 'صحن ألمنيوم مقسم (2 خانة)', category: 'divided', spec: '22×17 سم • للمطاعم والإعاشة', desc: 'مثالي لوجبات الغداء والتوصيل مع غطاء محكم.' },
+            { id: 3, name: 'حافظة مستطيلة كبيرة', category: 'rectangular', spec: '32×26 سم • سعة عائلية', desc: 'مناسبة للأرز والمشويات وصواني الفرن والبوفيهات.' },
+            { id: 4, name: 'حافظة مستطيلة وسط', category: 'rectangular', spec: '20×14 سم • Food-Grade', desc: 'الأكثر طلباً لدى المطاعم وتطبيقات التوصيل.' },
+            { id: 5, name: 'صحن دائري عميق', category: 'round', spec: 'قطر 18 سم • توزيع حراري', desc: 'مناسب للفطائر، الحلويات، والمخبوزات الطازجة.' },
+            { id: 6, name: 'صحن سرفيس ضيافة بيضاوي', category: 'serving', spec: '45×32 سم • سماكة إضافية', desc: 'تصميم أنيق ومتين للولائم والفنادق والمناسبات.' },
+            { id: 7, name: 'رول قصدير شديد التحمل', category: 'foil', spec: '45 سم × 150 م • صناعي', desc: 'سماكة عالية للشوي والتغليف في المطابخ الاحترافية.' },
+            { id: 8, name: 'أكواب ورقية للمشروبات الساخنة', category: 'cups', spec: '8 أونص • عازل للحرارة', desc: 'مناسبة للمقاهي، الفنادق، المكاتب، والاستخدام اليومي.' }
+        ];
+
+        // حالة التطبيق (السلة، الفئة النشطة، نص البحث)
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // رسومات SVG نظيفة لكل فئة تغليف
+        function getProductSVG(category) {
+            const map = {
+                divided: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M12 34 L108 34 L96 78 L24 78 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><rect x="8" y="27" width="104" height="9" rx="3" fill="#F1F5F9" stroke="#64748B"/><line x1="60" y1="36" x2="60" y2="77" stroke="#0F172A" stroke-width="2.5"/><line x1="60" y1="56" x2="100" y2="56" stroke="#0F172A" stroke-width="2.5"/></svg>`,
+                rectangular: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M16 32 L104 32 L92 78 L28 78 Z" fill="#E2E8F0" stroke="#475569" stroke-width="2"/><rect x="12" y="25" width="96" height="9" rx="3" fill="#F8FAFC" stroke="#64748B"/><path d="M36 48 H84 M36 60 H84" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/></svg>`,
+                round: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><ellipse cx="60" cy="44" rx="46" ry="20" fill="#F1F5F9" stroke="#475569" stroke-width="2"/><ellipse cx="60" cy="44" rx="35" ry="13" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/><path d="M18 48 C22 76, 98 76, 102 48" fill="#CBD5E1" stroke="#475569" stroke-width="2"/></svg>`,
+                serving: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><ellipse cx="60" cy="52" rx="52" ry="21" fill="#CBD5E1" stroke="#475569" stroke-width="2"/><ellipse cx="60" cy="50" rx="43" ry="14" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/></svg>`,
+                foil: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><rect x="16" y="34" width="88" height="36" rx="7" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="2"/><rect x="24" y="41" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/><ellipse cx="24" cy="52" rx="6" ry="11" fill="#0F172A"/></svg>`,
+                cups: `<svg class="w-24 h-20" viewBox="0 0 120 100" fill="none"><path d="M38 28 L82 28 L74 84 L46 84 Z" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/><rect x="34" y="20" width="52" height="9" rx="4" fill="#D97706"/><rect x="42" y="44" width="36" height="22" rx="2" fill="#0F172A"/></svg>`
+            };
+            return map[category] || map.rectangular;
+        }
+
+        // رسم بطاقات المنتجات وتحديث عداد النتائج
+        const gridEl = document.getElementById('products-grid');
+        const countEl = document.getElementById('results-count');
+        const resetBtn = document.getElementById('reset-filters-btn');
+
+        function renderProducts() {
+            const q = searchQuery.trim().toLowerCase();
+            const list = products.filter(p => {
+                const okCat = activeCategory === 'all' || p.category === activeCategory;
+                const okSearch = !q || p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+                return okCat && okSearch;
+            });
+
+            countEl.textContent = `عرض ${list.length} من ${products.length} صنف`;
+            resetBtn.classList.toggle('hidden', activeCategory === 'all' && !q);
+
+            if (!list.length) {
+                gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-muted font-semibold">لا توجد أصناف مطابقة لبحثك.</div>`;
+                return;
+            }
+
+            gridEl.innerHTML = list.map(p => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between hover:border-accent hover:shadow-md transition-all group">
+                    <div>
+                        <div class="bg-canvas rounded-xl py-6 mb-4 flex items-center justify-center border border-slate-100">
+                            <div class="group-hover:scale-105 transition-transform">${getProductSVG(p.category)}</div>
                         </div>
-                        <div class="flip-card-back bg-gradient-to-br from-teal-600 to-sky-700 text-white p-4 shadow-md">
-                            <span class="text-xs opacity-80 mb-1">المصطلح العلمي</span>
-                            <h3 class="text-xl font-extrabold">${item.term}</h3>
+                        <span class="inline-block text-[11px] font-bold text-accent bg-teal-50 px-2.5 py-0.5 rounded-full mb-2">${p.spec}</span>
+                        <h3 class="text-base font-extrabold font-heading text-ink">${p.name}</h3>
+                        <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+                    </div>
+                    <button onclick="addToCart(${p.id})" class="mt-5 w-full py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <span>+</span> أضف لسلة الطلب
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // ربط أزرار الفئات
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-pill').forEach(b => {
+                    b.classList.remove('active', 'bg-ink', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.add('active', 'bg-ink', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                activeCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // مزامنة البحث بين سطح المكتب والجوال
+        function syncSearch(val) {
+            searchQuery = val;
+            document.getElementById('header-search').value = val;
+            document.getElementById('mobile-search').value = val;
+            renderProducts();
+        }
+        document.getElementById('header-search').addEventListener('input', e => syncSearch(e.target.value));
+        document.getElementById('mobile-search').addEventListener('input', e => syncSearch(e.target.value));
+
+        // إعادة ضبط الفلاتر والبحث
+        resetBtn.addEventListener('click', () => {
+            syncSearch('');
+            document.querySelector('.cat-pill[data-category="all"]').click();
+        });
+
+        // إشعار منبثق
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2200);
+        }
+
+        // إدارة سلة الاستفسارات
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const ex = cart.find(x => x.id === id);
+            if (ex) ex.qty += 1;
+            else cart.push({ ...p, qty: 1 });
+            updateCartUI();
+            showToast(`تمت إضافة "${p.name}"`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const total = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').textContent = total;
+            document.getElementById('cart-total-qty').textContent = total;
+            const waBtn = document.getElementById('send-whatsapp-btn');
+            const box = document.getElementById('cart-items');
+
+            if (!cart.length) {
+                waBtn.disabled = true;
+                box.innerHTML = `<div class="text-center py-16 text-muted text-sm font-semibold">سلة الاستفسارات فارغة حالياً</div>`;
+                return;
+            }
+            waBtn.disabled = false;
+            box.innerHTML = cart.map(item => `
+                <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-ink truncate">${item.name}</div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">-</button>
+                            <span class="text-sm font-black w-6 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">+</button>
                         </div>
                     </div>
+                    <button onclick="updateQty(${item.id}, -999)" class="text-xs font-bold text-rose-600 hover:underline">حذف</button>
                 </div>
             `).join('');
         }
 
-        // --- بناء سؤال التوصيل ---
-        function renderMatching() {
-            const container = document.getElementById('matchingContainer');
-            container.innerHTML = matchingData.map((item, idx) => `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex gap-2.5 items-start">
-                        <span class="w-7 h-7 shrink-0 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center text-sm font-bold">${idx + 1}</span>
-                        <p class="font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">${item.q}</p>
-                    </div>
-                    <div class="shrink-0 w-full sm:w-52">
-                        <select id="match-select-${idx}" onchange="selectMatch(${idx}, this.value)"
-                            class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="">-- اختر المصطلح --</option>
-                            ${matchingOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
-                        </select>
-                        <div id="match-feedback-${idx}" class="text-xs font-bold mt-1.5 hidden"></div>
-                    </div>
-                </div>
-            `).join('');
+        // إرسال الطلب إلى واتساب
+        document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
+            if (!cart.length) return;
+            const lines = cart.map(i => `• ${i.name} (الكمية: ${i.qty})`).join('%0A');
+            const msg = `السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:%0A${lines}`;
+            window.open(`https://wa.me/966559000473?text=${msg}`, '_blank');
+        });
+
+        // فتح وإغلاق السلة الجانبية
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            backdrop.classList.remove('hidden');
+            setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('-translate-x-full');
+        });
+        function closeCart() {
+            backdrop.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
         }
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        backdrop.addEventListener('click', closeCart);
 
-        function selectMatch(idx, val) {
-            if (!val) return;
-            userMatch[idx] = val;
-            const correct = matchingData[idx].answer;
-            const selectEl = document.getElementById(`match-select-${idx}`);
-            const fb = document.getElementById(`match-feedback-${idx}`);
+        // إرسال نموذج التواصل
+        document.getElementById('contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+        });
 
-            fb.classList.remove('hidden');
-            if (val === correct) {
-                selectEl.className = "w-full p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 text-sm font-bold";
-                fb.className = "text-xs font-bold mt-1.5 text-emerald-600 dark:text-emerald-400";
-                fb.textContent = "✓ إجابة صحيحة";
-            } else {
-                selectEl.className = "w-full p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 text-sm font-bold";
-                fb.className = "text-xs font-bold mt-1.5 text-rose-600 dark:text-rose-400";
-                fb.textContent = `✗ خاطئة (الصحيح: ${correct})`;
-            }
-            updateProgress();
-        }
-
-        // --- حساب الدرجات وشريط التقدم ---
-        function calculateScores() {
-            let mcqScore = 0;
-            for (let i in userMcq) {
-                if (userMcq[i] === mcqData[i].correct) mcqScore++;
-            }
-            let tfScore = 0;
-            for (let i in userTf) {
-                if (userTf[i] === tfData[i].correct) tfScore++;
-            }
-            let matchScore = 0;
-            for (let i in userMatch) {
-                if (userMatch[i] === matchingData[i].answer) matchScore++;
-            }
-            const answered = Object.keys(userMcq).length + Object.keys(userTf).length + Object.keys(userMatch).length;
-            const totalScore = mcqScore + tfScore + matchScore;
-            return { mcqScore, tfScore, matchScore, answered, totalScore, totalQuestions: 35 };
-        }
-
-        function updateProgress() {
-            const { answered, totalScore, totalQuestions } = calculateScores();
-            const percent = Math.round((answered / totalQuestions) * 100);
-            document.getElementById('progressBar').style.width = percent + '%';
-            document.getElementById('progressText').textContent = `التقدم: ${answered} من ${totalQuestions} سؤالاً مقيمًا`;
-            document.getElementById('scoreBadge').textContent = `الدرجة الحالية: ${totalScore} / ${totalQuestions}`;
-        }
-
-        // --- نافذة النتيجة النهائية ---
-        function showFinalResult() {
-            const { mcqScore, tfScore, matchScore, totalScore, totalQuestions } = calculateScores();
-            const pct = Math.round((totalScore / totalQuestions) * 100);
-
-            document.getElementById('finalScoreText').textContent = `${totalScore} / ${totalQuestions}`;
-            document.getElementById('finalPercentText').textContent = `النسبة المئوية: ${pct}%`;
-            document.getElementById('resMcq').textContent = `${mcqScore}/20`;
-            document.getElementById('resTf').textContent = `${tfScore}/10`;
-            document.getElementById('resMatch').textContent = `${matchScore}/5`;
-
-            const msg = document.getElementById('resultMessage');
-            const icon = document.getElementById('resultIcon');
-            if (pct >= 90) {
-                icon.textContent = "🏆";
-                msg.textContent = "ممتاز جداً! إلمام رائع بمادة علوم الأرض والفضاء.";
-            } else if (pct >= 70) {
-                icon.textContent = "🌟";
-                msg.textContent = "جيد جداً! أداء مميز مع مراجعة بسيطة للأخطاء.";
-            } else {
-                icon.textContent = "📚";
-                msg.textContent = "لا بأس، راجع البطاقات وحاول مرة أخرى لتحسين درجتك!";
-            }
-
-            const modal = document.getElementById('resultModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeResultModal() {
-            const modal = document.getElementById('resultModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function resetQuiz() {
-            userMcq = {};
-            userTf = {};
-            userMatch = {};
-            renderMcq();
-            renderTf();
-            renderMatching();
-            updateProgress();
-            closeResultModal();
-            switchTab('mcq');
-        }
-
-        // تشغيل الدوال عند تحميل الصفحة
-        window.onload = function() {
-            renderMcq();
-            renderTf();
-            renderTerms();
-            renderMatching();
-            updateProgress();
-        };
+        // تشغيل العرض الأولي
+        renderProducts();
+        updateCartUI();
     </script>
 </body>
 </html>
