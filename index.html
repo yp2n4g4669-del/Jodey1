@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف</title>
+    <title id="page-title">جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -66,6 +66,23 @@
     </style>
 </head>
 <body>
+    <!-- ==================== TOP LANGUAGE BAR ==================== -->
+    <div class="bg-ink text-slate-200 border-b border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+            <span id="top-bar-note" class="truncate text-slate-300">
+                مدينة جدة الصناعية الثالثة • مصنع جودي الدولي للتصنيع والتعبئة والتغليف
+            </span>
+            <div class="inline-flex items-center rounded-lg bg-charcoal p-0.5 border border-slate-700 shrink-0" role="group" aria-label="Language switcher">
+                <button type="button" id="lang-btn-ar" onclick="setLanguage('ar')" class="px-2.5 py-0.5 rounded-md font-bold transition-colors bg-goldbrand text-ink">
+                    العربية
+                </button>
+                <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-0.5 rounded-md font-bold transition-colors text-slate-300 hover:text-white">
+                    English
+                </button>
+            </div>
+        </div>
+    </div>
+
     <header class="glass-header sticky top-0 z-40 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
             <a href="#home" class="flex items-center gap-3 shrink-0 group">
@@ -99,24 +116,24 @@
                             <polygon points="94,28 109,35 109,55 94,48" fill="#F5A623"/>
                             <polygon points="109,35 124,28 124,48 109,55" fill="#D98A1C"/>
                         </svg>
-                        <span class="flex flex-col leading-none text-right">
+                        <span class="flex flex-col leading-none text-start">
                             <span class="text-[11px] font-black tracking-wider text-white font-heading">JOODY PACK</span>
-                            <span class="text-[10px] font-bold text-goldbrand mt-0.5">جودي باك</span>
+                            <span id="logo-sub-text" class="text-[10px] font-bold text-goldbrand mt-0.5">جودي باك</span>
                         </span>
                     </span>
                 </div>
                 <div class="hidden sm:block leading-tight">
-                    <div class="text-base font-black font-heading text-ink">مصنع جودي الدولية</div>
-                    <div class="text-[11px] font-semibold text-muted">للتصنيع والتغليف</div>
+                    <div id="brand-name" class="text-base font-black font-heading text-ink">مصنع جودي الدولية</div>
+                    <div id="brand-sub" class="text-[11px] font-semibold text-muted">للتصنيع والتغليف</div>
                 </div>
             </a>
 
             <div class="hidden md:block flex-1 max-w-md">
                 <div class="relative">
-                    <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-slate-400 start-3.5 top-1/2 -translate-y-1/2 pointer-events-none absolute" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
-                    <input id="header-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
+                    <input id="header-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
                 </div>
             </div>
 
@@ -125,7 +142,7 @@
                     <svg class="w-4 h-4 text-goldbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                     </svg>
-                    <span>سلة الطلب</span>
+                    <span id="cart-label">سلة الطلب</span>
                     <span id="cart-badge" class="bg-goldbrand text-ink text-xs font-black min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
                 </button>
             </div>
@@ -133,39 +150,39 @@
 
         <div class="md:hidden px-4 pb-3">
             <div class="relative">
-                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-slate-400 start-3.5 top-1/2 -translate-y-1/2 pointer-events-none absolute" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-                <input id="mobile-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
+                <input id="mobile-search" type="text" placeholder="ابحث عن صنف أو مقاس..." class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200/70 focus:bg-white focus:border-accent outline-none text-sm text-ink">
             </div>
         </div>
     </header>
 
     <!-- ==================== HERO / النبذة ==================== -->
     <section id="home" class="relative overflow-hidden bg-gradient-to-br from-ink via-charcoal to-slate-800 text-white py-12 sm:py-16 border-b border-slate-800">
-        <div class="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-goldbrand/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-accent/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -top-20 -start-16 w-80 h-80 rounded-full bg-goldbrand/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 end-1/4 w-72 h-72 rounded-full bg-accent/20 blur-3xl"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="max-w-4xl">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldbrand/15 border border-goldbrand/35 text-amber-200 text-xs font-bold mb-4">
                     <span>★</span>
-                    <span>مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
+                    <span id="hero-badge">مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-black font-heading leading-tight mb-4">
+                <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[2.75rem] font-black font-heading leading-tight mb-4">
                     حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية
                 </h1>
 
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
+                <p id="hero-subtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mb-6">
                     نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3 mb-7">
-                    <a href="#catalog-top" class="px-6 py-3 rounded-xl bg-amberline hover:bg-goldbrand hover:text-ink text-white text-sm font-black transition-colors shadow-sm">
+                    <a href="#catalog-top" id="hero-cta-products" class="px-6 py-3 rounded-xl bg-amberline hover:bg-goldbrand hover:text-ink text-white text-sm font-black transition-colors shadow-sm">
                         تصفح المنتجات
                     </a>
-                    <a href="#contact" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors">
+                    <a href="#contact" id="hero-cta-quote" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors">
                         طلب عرض سعر
                     </a>
                 </div>
@@ -173,15 +190,15 @@
                 <div class="grid grid-cols-3 gap-3 max-w-2xl">
                     <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
                         <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">+8</div>
-                        <div class="text-xs text-slate-300 mt-0.5">خطوط أصناف رئيسية</div>
+                        <div id="stat-lines" class="text-xs text-slate-300 mt-0.5">خطوط أصناف رئيسية</div>
                     </div>
                     <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
                         <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">5</div>
-                        <div class="text-xs text-slate-300 mt-0.5">فروع في المملكة</div>
+                        <div id="stat-branches" class="text-xs text-slate-300 mt-0.5">فروع في المملكة</div>
                     </div>
                     <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
                         <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">100%</div>
-                        <div class="text-xs text-slate-300 mt-0.5">جودة غذائية معتمدة</div>
+                        <div id="stat-quality" class="text-xs text-slate-300 mt-0.5">جودة غذائية معتمدة</div>
                     </div>
                 </div>
             </div>
@@ -194,9 +211,9 @@
                 <div class="inline-flex items-center gap-2 text-xs font-bold text-accent bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full mb-2">
                     <span>Food-Grade</span>
                     <span>•</span>
-                    <span>توريد مباشر من المصنع</span>
+                    <span id="catalog-badge">توريد مباشر من المصنع</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-black font-heading text-ink">الأصناف والمنتجات</h2>
+                <h2 id="catalog-heading" class="text-2xl sm:text-3xl font-black font-heading text-ink">الأصناف والمنتجات</h2>
             </div>
             <div class="flex items-center gap-3 text-sm text-muted">
                 <span id="results-count" class="font-semibold text-ink">عرض جميع الأصناف</span>
@@ -221,8 +238,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-accent">التغطية الجغرافية</span>
-                    <h2 class="text-2xl sm:text-3xl font-black font-heading text-ink mt-1">فروع المبيعات وأرقام التواصل</h2>
+                    <span id="branches-tag" class="text-xs font-bold uppercase tracking-wider text-accent">التغطية الجغرافية</span>
+                    <h2 id="branches-heading" class="text-2xl sm:text-3xl font-black font-heading text-ink mt-1">فروع المبيعات وأرقام التواصل</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-sm">
                     <a href="mailto:info@joodypack.sa" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink font-semibold">info@joodypack.sa</a>
@@ -230,78 +247,22 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[11px] font-bold text-amberline bg-amber-50 px-2.5 py-0.5 rounded-full">المقر الرئيسي</span>
-                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">جدة</h3>
-                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0532863251 - 0530232337</p>
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <a href="tel:0532863251" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
-                        <a href="https://wa.me/966532863251" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
-                    </div>
-                </div>
-                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الوسطى</span>
-                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">الرياض</h3>
-                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135925</p>
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <a href="tel:0539135925" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
-                        <a href="https://wa.me/966539135925" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
-                    </div>
-                </div>
-                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشرقية</span>
-                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">الدمام</h3>
-                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0559366833</p>
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <a href="tel:0559366833" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
-                        <a href="https://wa.me/966559366833" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
-                    </div>
-                </div>
-                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الغربية</span>
-                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">المدينة المنورة</h3>
-                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135516</p>
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <a href="tel:0539135516" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
-                        <a href="https://wa.me/966539135516" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
-                    </div>
-                </div>
-                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[11px] font-bold text-slate-600 bg-slate-200/70 px-2.5 py-0.5 rounded-full">الشمالية</span>
-                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">تبوك</h3>
-                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-right">0539135516</p>
-                    </div>
-                    <div class="flex gap-2 mt-4">
-                        <a href="tel:0539135516" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">اتصال</a>
-                        <a href="https://wa.me/966539135516" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">واتساب</a>
-                    </div>
-                </div>
-            </div>
+            <div id="branches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
         </div>
     </section>
 
     <section id="contact" class="bg-canvas border-t border-slate-200 py-14">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
-                <h2 class="text-2xl font-black font-heading text-ink mb-2">طلب عرض سعر أو تواصل مباشر</h2>
-                <p class="text-sm text-muted mb-6">للعقود السنوية والكميات الخاصة، أرسل بياناتك وسيتواصل معك فريق المبيعات.</p>
+                <h2 id="contact-heading" class="text-2xl font-black font-heading text-ink mb-2">طلب عرض سعر أو تواصل مباشر</h2>
+                <p id="contact-desc" class="text-sm text-muted mb-6">للعقود السنوية والكميات الخاصة، أرسل بياناتك وسيتواصل معك فريق المبيعات.</p>
                 <form id="contact-form" class="space-y-4">
                     <div class="grid sm:grid-cols-2 gap-4">
-                        <input type="text" required placeholder="الاسم أو اسم المنشأة" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
-                        <input type="text" required placeholder="رقم الجوال / البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
+                        <input id="contact-name" type="text" required placeholder="الاسم أو اسم المنشأة" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
+                        <input id="contact-info" type="text" required placeholder="رقم الجوال / البريد الإلكتروني" class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm">
                     </div>
-                    <textarea rows="3" required placeholder="اكتب الأصناف والكميات المطلوبة..." class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm resize-none"></textarea>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-accent text-white font-bold text-sm transition-colors">إرسال الطلب</button>
+                    <textarea id="contact-details" rows="3" required placeholder="اكتب الأصناف والكميات المطلوبة..." class="w-full px-4 py-3 rounded-xl bg-canvas border border-slate-200 focus:border-accent outline-none text-sm resize-none"></textarea>
+                    <button id="contact-submit" type="submit" class="w-full py-3.5 rounded-xl bg-ink hover:bg-accent text-white font-bold text-sm transition-colors">إرسال الطلب</button>
                 </form>
             </div>
         </div>
@@ -322,25 +283,25 @@
                     </svg>
                     <span class="font-black tracking-wider text-white font-heading">JOODY PACK</span>
                 </span>
-                <span>جميع الحقوق محفوظة © مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
+                <span id="footer-copy">جميع الحقوق محفوظة © مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
             </div>
-            <span>جدة الصناعية الثالثة، 22772 • السبت – الخميس (10 ص – 5 م)</span>
+            <span id="footer-meta">جدة الصناعية الثالثة، 22772 • السبت – الخميس (10 ص – 5 م)</span>
         </div>
     </footer>
 
     <div id="cart-backdrop" class="fixed inset-0 bg-ink/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full drawer-transition flex flex-col">
+    <aside id="cart-drawer" class="fixed top-0 start-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform -translate-x-full rtl:translate-x-full drawer-transition flex flex-col">
         <div class="p-5 bg-ink text-white flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-goldbrand"></span>
-                <h3 class="text-base font-black font-heading">سلة الاستفسارات — JOODY PACK</h3>
+                <h3 id="cart-title" class="text-base font-black font-heading">سلة الاستفسارات — JOODY PACK</h3>
             </div>
             <button id="close-cart-btn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200" aria-label="إغلاق">✕</button>
         </div>
         <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
         <div class="p-5 border-t border-slate-200 bg-canvas space-y-3">
             <div class="flex items-center justify-between text-sm font-bold text-ink">
-                <span>إجمالي القطع/الكميات:</span>
+                <span id="cart-total-label">إجمالي القطع/الكميات:</span>
                 <span id="cart-total-qty" class="text-lg font-black text-accent">0</span>
             </div>
             <button id="send-whatsapp-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-40">
@@ -354,6 +315,201 @@
     </div>
 
     <script>
+        const I18N = {
+            ar: {
+                pageTitle: 'جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف',
+                topBarNote: 'مدينة جدة الصناعية الثالثة • مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                logoSub: 'جودي باك',
+                brandName: 'مصنع جودي الدولية',
+                brandSub: 'للتصنيع والتغليف',
+                searchPlaceholder: 'ابحث عن صنف أو مقاس...',
+                cartLabel: 'سلة الطلب',
+                heroBadge: 'مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                heroTitle: 'حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية',
+                heroSubtitle: 'نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.',
+                heroCtaProducts: 'تصفح المنتجات',
+                heroCtaQuote: 'طلب عرض سعر',
+                statLines: 'خطوط أصناف رئيسية',
+                statBranches: 'فروع في المملكة',
+                statQuality: 'جودة غذائية معتمدة',
+                catalogBadge: 'توريد مباشر من المصنع',
+                catalogHeading: 'الأصناف والمنتجات',
+                resetFilters: 'إعادة ضبط',
+                noProducts: 'لا توجد أصناف مطابقة لبحثك.',
+                addToCart: 'أضف لسلة الطلب',
+                addedToast: (name) => `تمت إضافة "${name}"`,
+                resultsCount: (shown, total) => `عرض ${shown} من ${total} صنف`,
+                categories: {
+                    all: 'جميع الأصناف',
+                    divided: 'أصناف مقسمة',
+                    rectangular: 'أصناف مستطيلة',
+                    round: 'أصناف دائرية',
+                    serving: 'صحون السرفيس',
+                    foil: 'رولات القصدير',
+                    cups: 'أكواب'
+                },
+                branchesTag: 'التغطية الجغرافية',
+                branchesHeading: 'فروع المبيعات وأرقام التواصل',
+                callBtn: 'اتصال',
+                whatsappBtn: 'واتساب',
+                branches: [
+                    { badge: 'المقر الرئيسي', city: 'جدة', phone: '0532863251 - 0530232337', tel: '0532863251', wa: '966532863251' },
+                    { badge: 'الوسطى', city: 'الرياض', phone: '0539135925', tel: '0539135925', wa: '966539135925' },
+                    { badge: 'الشرقية', city: 'الدمام', phone: '0559366833', tel: '0559366833', wa: '966559366833' },
+                    { badge: 'الغربية', city: 'المدينة المنورة', phone: '0539135516', tel: '0539135516', wa: '966539135516' },
+                    { badge: 'الشمالية', city: 'تبوك', phone: '0539135516', tel: '0539135516', wa: '966539135516' }
+                ],
+                contactHeading: 'طلب عرض سعر أو تواصل مباشر',
+                contactDesc: 'للعقود السنوية والكميات الخاصة، أرسل بياناتك وسيتواصل معك فريق المبيعات.',
+                contactName: 'الاسم أو اسم المنشأة',
+                contactInfo: 'رقم الجوال / البريد الإلكتروني',
+                contactDetails: 'اكتب الأصناف والكميات المطلوبة...',
+                contactSubmit: 'إرسال الطلب',
+                contactSentToast: 'تم فتح واتساب لإرسال طلبك بنجاح.',
+                footerCopy: 'جميع الحقوق محفوظة © مصنع جودي الدولي للتصنيع والتعبئة والتغليف',
+                footerMeta: 'جدة الصناعية الثالثة، 22772 • السبت – الخميس (10 ص – 5 م)',
+                cartTitle: 'سلة الاستفسارات — JOODY PACK',
+                cartEmpty: 'سلة الاستفسارات فارغة حالياً',
+                cartTotalLabel: 'إجمالي القطع/الكميات:',
+                sendWhatsApp: 'إرسال الطلب عبر واتساب (0535966567)',
+                qtyLabel: 'الكمية',
+                removeBtn: 'حذف',
+                waHeader: 'السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:',
+                waContactHeader: 'السلام عليكم مصنع جودي باك، طلب عرض سعر / تواصل مباشر:',
+                waName: 'الاسم / المنشأة',
+                waContact: 'التواصل',
+                waDetails: 'التفاصيل'
+            },
+            en: {
+                pageTitle: 'Joody Pack | Product Catalog — Joody International Packaging Factory',
+                topBarNote: 'Jeddah 3rd Industrial City • Joody International Packaging Factory',
+                logoSub: 'Joody Pack',
+                brandName: 'Joody International',
+                brandSub: 'Manufacturing & Packaging',
+                searchPlaceholder: 'Search by item or size...',
+                cartLabel: 'Quote Cart',
+                heroBadge: 'Joody International Manufacturing & Packaging Factory',
+                heroTitle: 'Professional Packaging & Aluminum Solutions to Global Standards',
+                heroSubtitle: 'We manufacture and supply food-grade aluminum trays, serving platters, thermal cups, and foil rolls from Jeddah 3rd Industrial City across Saudi Arabia.',
+                heroCtaProducts: 'Browse Products',
+                heroCtaQuote: 'Request a Quote',
+                statLines: 'Core Product Lines',
+                statBranches: 'Branches in KSA',
+                statQuality: 'Food-Grade Certified',
+                catalogBadge: 'Direct Factory Supply',
+                catalogHeading: 'Products & Catalog',
+                resetFilters: 'Reset',
+                noProducts: 'No products match your search.',
+                addToCart: 'Add to Quote Cart',
+                addedToast: (name) => `Added "${name}"`,
+                resultsCount: (shown, total) => `Showing ${shown} of ${total} items`,
+                categories: {
+                    all: 'All Items',
+                    divided: 'Divided Trays',
+                    rectangular: 'Rectangular Trays',
+                    round: 'Round Trays',
+                    serving: 'Serving Platters',
+                    foil: 'Foil Rolls',
+                    cups: 'Cups'
+                },
+                branchesTag: 'Nationwide Coverage',
+                branchesHeading: 'Sales Branches & Contact Numbers',
+                callBtn: 'Call',
+                whatsappBtn: 'WhatsApp',
+                branches: [
+                    { badge: 'Headquarters', city: 'Jeddah', phone: '0532863251 - 0530232337', tel: '0532863251', wa: '966532863251' },
+                    { badge: 'Central', city: 'Riyadh', phone: '0539135925', tel: '0539135925', wa: '966539135925' },
+                    { badge: 'Eastern', city: 'Dammam', phone: '0559366833', tel: '0559366833', wa: '966559366833' },
+                    { badge: 'Western', city: 'Madinah', phone: '0539135516', tel: '0539135516', wa: '966539135516' },
+                    { badge: 'Northern', city: 'Tabuk', phone: '0539135516', tel: '0539135516', wa: '966539135516' }
+                ],
+                contactHeading: 'Request a Quote or Direct Inquiry',
+                contactDesc: 'For annual contracts and bulk orders, send your details and our sales team will reach out.',
+                contactName: 'Name or Company Name',
+                contactInfo: 'Phone Number / Email',
+                contactDetails: 'List required items and quantities...',
+                contactSubmit: 'Send Request',
+                contactSentToast: 'WhatsApp opened to send your request.',
+                footerCopy: 'All rights reserved © Joody International Manufacturing & Packaging Factory',
+                footerMeta: 'Jeddah 3rd Industrial City, 22772 • Sat – Thu (10 AM – 5 PM)',
+                cartTitle: 'Quote Cart — JOODY PACK',
+                cartEmpty: 'Your quote cart is currently empty',
+                cartTotalLabel: 'Total Items/Qty:',
+                sendWhatsApp: 'Send Request via WhatsApp (0535966567)',
+                qtyLabel: 'Qty',
+                removeBtn: 'Remove',
+                waHeader: 'Hello Joody Pack, I would like to request a quote:',
+                waContactHeader: 'Hello Joody Pack, quote / direct inquiry:',
+                waName: 'Name / Company',
+                waContact: 'Contact',
+                waDetails: 'Details'
+            }
+        };
+
+        const products = [
+            {
+                id: 1,
+                category: 'divided',
+                name: { ar: 'صحن ألمنيوم مقسم (3 خانات)', en: '3-Compartment Aluminum Tray' },
+                spec: { ar: '22×17 سم • مقاوم للحرارة', en: '22×17 cm • Heat Resistant' },
+                desc: { ar: 'فواصل متينة لحفظ الوجبات الرئيسية والسلطات دون اختلاط.', en: 'Sturdy dividers to keep main dishes and sides separate.' }
+            },
+            {
+                id: 2,
+                category: 'divided',
+                name: { ar: 'صحن ألمنيوم مقسم (2 خانة)', en: '2-Compartment Aluminum Tray' },
+                spec: { ar: '22×17 سم • للمطاعم والإعاشة', en: '22×17 cm • Catering & Restaurants' },
+                desc: { ar: 'مثالي لوجبات الغداء والتوصيل مع غطاء محكم.', en: 'Ideal for lunches and delivery with a tight-fitting lid.' }
+            },
+            {
+                id: 3,
+                category: 'rectangular',
+                name: { ar: 'حافظة مستطيلة كبيرة', en: 'Large Rectangular Container' },
+                spec: { ar: '32×26 سم • سعة عائلية', en: '32×26 cm • Family Size' },
+                desc: { ar: 'مناسبة للأرز والمشويات وصواني الفرن والبوفيهات.', en: 'Great for rice, grills, oven pans, and buffets.' }
+            },
+            {
+                id: 4,
+                category: 'rectangular',
+                name: { ar: 'حافظة مستطيلة وسط', en: 'Medium Rectangular Container' },
+                spec: { ar: '20×14 سم • Food-Grade', en: '20×14 cm • Food-Grade' },
+                desc: { ar: 'الأكثر طلباً لدى المطاعم وتطبيقات التوصيل.', en: 'Most requested by restaurants and delivery apps.' }
+            },
+            {
+                id: 5,
+                category: 'round',
+                name: { ar: 'صحن دائري عميق', en: 'Deep Round Tray' },
+                spec: { ar: 'قطر 18 سم • توزيع حراري', en: '18 cm Dia • Even Heat' },
+                desc: { ar: 'مناسب للفطائر، الحلويات، والمخبوزات الطازجة.', en: 'Suitable for pies, desserts, and fresh baked goods.' }
+            },
+            {
+                id: 6,
+                category: 'serving',
+                name: { ar: 'صحن سرفيس ضيافة بيضاوي', en: 'Oval Hospitality Serving Platter' },
+                spec: { ar: '45×32 سم • سماكة إضافية', en: '45×32 cm • Extra Gauge' },
+                desc: { ar: 'تصميم أنيق ومتين للولائم والفنادق والمناسبات.', en: 'Durable, refined design for banquets, hotels, and events.' }
+            },
+            {
+                id: 7,
+                category: 'foil',
+                name: { ar: 'رول قصدير شديد التحمل', en: 'Heavy-Duty Foil Roll' },
+                spec: { ar: '45 سم × 150 م • صناعي', en: '45 cm × 150 m • Commercial' },
+                desc: { ar: 'سماكة عالية للشوي والتغليف في المطابخ الاحترافية.', en: 'High gauge for grilling and wrapping in commercial kitchens.' }
+            },
+            {
+                id: 8,
+                category: 'cups',
+                name: { ar: 'أكواب ورقية للمشروبات الساخنة', en: 'Hot Beverage Paper Cups' },
+                spec: { ar: '8 أونص • عازل للحرارة', en: '8 oz • Thermal Insulated' },
+                desc: { ar: 'مناسبة للمقاهي، الفنادق، المكاتب، والاستخدام اليومي.', en: 'Ideal for cafes, hotels, offices, and daily use.' }
+            }
+        ];
+
+        let currentLang = localStorage.getItem('joodypack_lang') === 'en' ? 'en' : 'ar';
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
         function handleLogoImageLoad(imgEl) {
             const svgWrap = document.getElementById('brand-logo-svg-wrap');
             imgEl.classList.remove('hidden');
@@ -366,20 +522,90 @@
             if (svgWrap) svgWrap.classList.remove('hidden');
         }
 
-        const products = [
-            { id: 1, name: 'صحن ألمنيوم مقسم (3 خانات)', category: 'divided', spec: '22×17 سم • مقاوم للحرارة', desc: 'فواصل متينة لحفظ الوجبات الرئيسية والسلطات دون اختلاط.' },
-            { id: 2, name: 'صحن ألمنيوم مقسم (2 خانة)', category: 'divided', spec: '22×17 سم • للمطاعم والإعاشة', desc: 'مثالي لوجبات الغداء والتوصيل مع غطاء محكم.' },
-            { id: 3, name: 'حافظة مستطيلة كبيرة', category: 'rectangular', spec: '32×26 سم • سعة عائلية', desc: 'مناسبة للأرز والمشويات وصواني الفرن والبوفيهات.' },
-            { id: 4, name: 'حافظة مستطيلة وسط', category: 'rectangular', spec: '20×14 سم • Food-Grade', desc: 'الأكثر طلباً لدى المطاعم وتطبيقات التوصيل.' },
-            { id: 5, name: 'صحن دائري عميق', category: 'round', spec: 'قطر 18 سم • توزيع حراري', desc: 'مناسب للفطائر، الحلويات، والمخبوزات الطازجة.' },
-            { id: 6, name: 'صحن سرفيس ضيافة بيضاوي', category: 'serving', spec: '45×32 سم • سماكة إضافية', desc: 'تصميم أنيق ومتين للولائم والفنادق والمناسبات.' },
-            { id: 7, name: 'رول قصدير شديد التحمل', category: 'foil', spec: '45 سم × 150 م • صناعي', desc: 'سماكة عالية للشوي والتغليف في المطابخ الاحترافية.' },
-            { id: 8, name: 'أكواب ورقية للمشروبات الساخنة', category: 'cups', spec: '8 أونص • عازل للحرارة', desc: 'مناسبة للمقاهي، الفنادق، المكاتب، والاستخدام اليومي.' }
-        ];
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'ar';
+            localStorage.setItem('joodypack_lang', currentLang);
+            const t = I18N[currentLang];
 
-        let cart = [];
-        let activeCategory = 'all';
-        let searchQuery = '';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('page-title').textContent = t.pageTitle;
+
+            const btnAr = document.getElementById('lang-btn-ar');
+            const btnEn = document.getElementById('lang-btn-en');
+            if (currentLang === 'ar') {
+                btnAr.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors bg-goldbrand text-ink';
+                btnEn.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors text-slate-300 hover:text-white';
+            } else {
+                btnEn.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors bg-goldbrand text-ink';
+                btnAr.className = 'px-2.5 py-0.5 rounded-md font-bold transition-colors text-slate-300 hover:text-white';
+            }
+
+            document.getElementById('top-bar-note').textContent = t.topBarNote;
+            document.getElementById('logo-sub-text').textContent = t.logoSub;
+            document.getElementById('brand-name').textContent = t.brandName;
+            document.getElementById('brand-sub').textContent = t.brandSub;
+            document.getElementById('header-search').placeholder = t.searchPlaceholder;
+            document.getElementById('mobile-search').placeholder = t.searchPlaceholder;
+            document.getElementById('cart-label').textContent = t.cartLabel;
+
+            document.getElementById('hero-badge').textContent = t.heroBadge;
+            document.getElementById('hero-title').textContent = t.heroTitle;
+            document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+            document.getElementById('hero-cta-products').textContent = t.heroCtaProducts;
+            document.getElementById('hero-cta-quote').textContent = t.heroCtaQuote;
+            document.getElementById('stat-lines').textContent = t.statLines;
+            document.getElementById('stat-branches').textContent = t.statBranches;
+            document.getElementById('stat-quality').textContent = t.statQuality;
+
+            document.getElementById('catalog-badge').textContent = t.catalogBadge;
+            document.getElementById('catalog-heading').textContent = t.catalogHeading;
+            document.getElementById('reset-filters-btn').textContent = t.resetFilters;
+
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const key = btn.dataset.category;
+                if (t.categories[key]) btn.textContent = t.categories[key];
+            });
+
+            document.getElementById('branches-tag').textContent = t.branchesTag;
+            document.getElementById('branches-heading').textContent = t.branchesHeading;
+            renderBranches();
+
+            document.getElementById('contact-heading').textContent = t.contactHeading;
+            document.getElementById('contact-desc').textContent = t.contactDesc;
+            document.getElementById('contact-name').placeholder = t.contactName;
+            document.getElementById('contact-info').placeholder = t.contactInfo;
+            document.getElementById('contact-details').placeholder = t.contactDetails;
+            document.getElementById('contact-submit').textContent = t.contactSubmit;
+
+            document.getElementById('footer-copy').textContent = t.footerCopy;
+            document.getElementById('footer-meta').textContent = t.footerMeta;
+
+            document.getElementById('cart-title').textContent = t.cartTitle;
+            document.getElementById('cart-total-label').textContent = t.cartTotalLabel;
+            document.getElementById('send-whatsapp-btn').textContent = t.sendWhatsApp;
+
+            renderProducts();
+            updateCartUI();
+        }
+
+        function renderBranches() {
+            const t = I18N[currentLang];
+            const box = document.getElementById('branches-grid');
+            box.innerHTML = t.branches.map(b => `
+                <div class="p-5 rounded-2xl bg-canvas border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-amberline bg-amber-50 px-2.5 py-0.5 rounded-full">${b.badge}</span>
+                        <h3 class="text-lg font-black font-heading text-ink mt-2.5">${b.city}</h3>
+                        <p dir="ltr" class="text-xs font-semibold text-muted mt-1 text-start">${b.phone}</p>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <a href="tel:${b.tel}" class="flex-1 py-2 rounded-lg bg-white border border-slate-200 text-center text-xs font-bold text-ink hover:bg-slate-50">${t.callBtn}</a>
+                        <a href="https://wa.me/${b.wa}" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-emerald-600 text-center text-xs font-bold text-white hover:bg-emerald-700">${t.whatsappBtn}</a>
+                    </div>
+                </div>
+            `).join('');
+        }
 
         function getProductSVG(category) {
             const map = {
@@ -398,18 +624,20 @@
         const resetBtn = document.getElementById('reset-filters-btn');
 
         function renderProducts() {
+            const t = I18N[currentLang];
             const q = searchQuery.trim().toLowerCase();
             const list = products.filter(p => {
                 const okCat = activeCategory === 'all' || p.category === activeCategory;
-                const okSearch = !q || p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+                const hay = `${p.name.ar} ${p.name.en} ${p.spec.ar} ${p.spec.en} ${p.desc.ar} ${p.desc.en}`.toLowerCase();
+                const okSearch = !q || hay.includes(q);
                 return okCat && okSearch;
             });
 
-            countEl.textContent = `عرض ${list.length} من ${products.length} صنف`;
+            countEl.textContent = t.resultsCount(list.length, products.length);
             resetBtn.classList.toggle('hidden', activeCategory === 'all' && !q);
 
             if (!list.length) {
-                gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-muted font-semibold">لا توجد أصناف مطابقة لبحثك.</div>`;
+                gridEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-muted font-semibold">${t.noProducts}</div>`;
                 return;
             }
 
@@ -419,12 +647,12 @@
                         <div class="bg-canvas rounded-xl py-6 mb-4 flex items-center justify-center border border-slate-100">
                             <div class="group-hover:scale-105 transition-transform">${getProductSVG(p.category)}</div>
                         </div>
-                        <span class="inline-block text-[11px] font-bold text-accent bg-teal-50 px-2.5 py-0.5 rounded-full mb-2">${p.spec}</span>
-                        <h3 class="text-base font-extrabold font-heading text-ink">${p.name}</h3>
-                        <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+                        <span class="inline-block text-[11px] font-bold text-accent bg-teal-50 px-2.5 py-0.5 rounded-full mb-2">${p.spec[currentLang]}</span>
+                        <h3 class="text-base font-extrabold font-heading text-ink">${p.name[currentLang]}</h3>
+                        <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc[currentLang]}</p>
                     </div>
                     <button onclick="addToCart(${p.id})" class="mt-5 w-full py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
-                        <span>+</span> أضف لسلة الطلب
+                        <span>+</span> ${t.addToCart}
                     </button>
                 </article>
             `).join('');
@@ -472,9 +700,9 @@
             const p = products.find(x => x.id === id);
             const ex = cart.find(x => x.id === id);
             if (ex) ex.qty += 1;
-            else cart.push({ ...p, qty: 1 });
+            else cart.push({ id: p.id, qty: 1 });
             updateCartUI();
-            showToast(`تمت إضافة "${p.name}"`);
+            showToast(I18N[currentLang].addedToast(p.name[currentLang]));
         }
 
         function updateQty(id, delta) {
@@ -486,6 +714,7 @@
         }
 
         function updateCartUI() {
+            const t = I18N[currentLang];
             const total = cart.reduce((s, i) => s + i.qty, 0);
             document.getElementById('cart-badge').textContent = total;
             document.getElementById('cart-total-qty').textContent = total;
@@ -494,29 +723,38 @@
 
             if (!cart.length) {
                 waBtn.disabled = true;
-                box.innerHTML = `<div class="text-center py-16 text-muted text-sm font-semibold">سلة الاستفسارات فارغة حالياً</div>`;
+                box.innerHTML = `<div class="text-center py-16 text-muted text-sm font-semibold">${t.cartEmpty}</div>`;
                 return;
             }
             waBtn.disabled = false;
-            box.innerHTML = cart.map(item => `
-                <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="text-sm font-bold text-ink truncate">${item.name}</div>
-                        <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">-</button>
-                            <span class="text-sm font-black w-6 text-center">${item.qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">+</button>
+            box.innerHTML = cart.map(item => {
+                const p = products.find(x => x.id === item.id);
+                const name = p ? p.name[currentLang] : '';
+                return `
+                    <div class="p-3.5 rounded-xl bg-canvas border border-slate-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-ink truncate">${name}</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">-</button>
+                                <span class="text-sm font-black w-6 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold">+</button>
+                            </div>
                         </div>
+                        <button onclick="updateQty(${item.id}, -999)" class="text-xs font-bold text-rose-600 hover:underline">${t.removeBtn}</button>
                     </div>
-                    <button onclick="updateQty(${item.id}, -999)" class="text-xs font-bold text-rose-600 hover:underline">حذف</button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
             if (!cart.length) return;
-            const lines = cart.map(i => `• ${i.name} (الكمية: ${i.qty})`).join('\n');
-            const msg = `السلام عليكم مصنع جودي باك، أرغب في طلب عرض سعر:\n${lines}`;
+            const t = I18N[currentLang];
+            const lines = cart.map(i => {
+                const p = products.find(x => x.id === i.id);
+                const name = p ? p.name[currentLang] : '';
+                return `• ${name} (${t.qtyLabel}: ${i.qty})`;
+            }).join('\n');
+            const msg = `${t.waHeader}\n${lines}`;
             window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         });
 
@@ -525,11 +763,11 @@
         document.getElementById('open-cart-btn').addEventListener('click', () => {
             backdrop.classList.remove('hidden');
             setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
-            drawer.classList.remove('-translate-x-full');
+            drawer.classList.remove('-translate-x-full', 'rtl:translate-x-full');
         });
         function closeCart() {
             backdrop.classList.add('opacity-0');
-            drawer.classList.add('-translate-x-full');
+            drawer.classList.add('-translate-x-full', 'rtl:translate-x-full');
             setTimeout(() => backdrop.classList.add('hidden'), 300);
         }
         document.getElementById('close-cart-btn').addEventListener('click', closeCart);
@@ -537,25 +775,25 @@
 
         document.getElementById('contact-form').addEventListener('submit', e => {
             e.preventDefault();
+            const t = I18N[currentLang];
             const inputs = e.target.querySelectorAll('input, textarea');
             const nameOrCompany = (inputs[0]?.value || '').trim();
             const contactInfo = (inputs[1]?.value || '').trim();
             const details = (inputs[2]?.value || '').trim();
 
             const msg = [
-                'السلام عليكم مصنع جودي باك، طلب عرض سعر / تواصل مباشر:',
-                `• الاسم / المنشأة: ${nameOrCompany}`,
-                `• التواصل: ${contactInfo}`,
-                `• التفاصيل: ${details}`
+                t.waContactHeader,
+                `• ${t.waName}: ${nameOrCompany}`,
+                `• ${t.waContact}: ${contactInfo}`,
+                `• ${t.waDetails}: ${details}`
             ].join('\n');
 
             window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             e.target.reset();
-            showToast('تم فتح واتساب لإرسال طلبك بنجاح.');
+            showToast(t.contactSentToast);
         });
 
-        renderProducts();
-        updateCartUI();
+        setLanguage(currentLang);
     </script>
 </body>
 </html>
