@@ -68,7 +68,7 @@
 <body>
     <header class="glass-header sticky top-0 z-40 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-            <a href="#catalog-top" class="flex items-center gap-3 shrink-0 group">
+            <a href="#home" class="flex items-center gap-3 shrink-0 group">
                 <div class="relative h-12 min-w-[146px] px-2.5 rounded-xl bg-charcoal border border-slate-700/80 flex items-center justify-center gap-2 shadow-sm overflow-hidden group-hover:border-goldbrand/70 transition-colors">
                     <img
                         id="brand-logo-img"
@@ -106,8 +106,8 @@
                     </span>
                 </div>
                 <div class="hidden sm:block leading-tight">
-                    <div class="text-base font-black font-heading text-ink">مصنع جودي الدولي</div>
-                    <div class="text-[11px] font-semibold text-muted">للتصنيع والتعبئة والتغليف</div>
+                    <div class="text-base font-black font-heading text-ink">مصنع جودي الدولية</div>
+                    <div class="text-[11px] font-semibold text-muted">للتصنيع والتغليف</div>
                 </div>
             </a>
 
@@ -121,14 +121,6 @@
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <label title="معاينة صورة الشعار محلياً دون رفع" class="cursor-pointer px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition-colors flex items-center gap-1.5 border border-slate-200/80">
-                    <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-                    </svg>
-                    <span class="hidden lg:inline">تغيير الشعار</span>
-                    <input id="logo-upload-input" type="file" accept="image/*" class="hidden" onchange="previewUploadedLogo(this)" />
-                </label>
-
                 <button id="open-cart-btn" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ink hover:bg-accent text-white text-sm font-bold transition-colors shadow-sm">
                     <svg class="w-4 h-4 text-goldbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
@@ -149,7 +141,66 @@
         </div>
     </header>
 
-    <main id="catalog-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-16">
+    <!-- ==================== HERO / النبذة ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-ink via-charcoal to-slate-800 text-white py-12 sm:py-16 border-b border-slate-800">
+        <div class="pointer-events-none absolute -top-20 -left-16 w-80 h-80 rounded-full bg-goldbrand/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-accent/20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldbrand/15 border border-goldbrand/35 text-amber-200 text-xs font-bold mb-4">
+                    <span>★</span>
+                    <span>مصنع جودي الدولي للتصنيع والتعبئة والتغليف</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-black font-heading leading-tight mb-4">
+                    حلول تغليف وألمنيوم احترافية بمعايير جودة عالمية
+                </h1>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+                    نصنّع ونورّد أجود أطباق الألمنيوم، صحون السرفيس، الأكواب الحرارية، ورولات القصدير من مدينة جدة الصناعية الثالثة إلى كافة مناطق المملكة.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 mb-7">
+                    <a href="#catalog-top" class="px-6 py-3 rounded-xl bg-amberline hover:bg-goldbrand hover:text-ink text-white text-sm font-black transition-colors shadow-sm">
+                        تصفح المنتجات
+                    </a>
+                    <a href="#contact" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition-colors">
+                        طلب عرض سعر
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 max-w-xl">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">+8</div>
+                        <div class="text-xs text-slate-300 mt-0.5">خطوط أصناف رئيسية</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">5</div>
+                        <div class="text-xs text-slate-300 mt-0.5">فروع في المملكة</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-black font-heading text-goldbrand">100%</div>
+                        <div class="text-xs text-slate-300 mt-0.5">جودة غذائية معتمدة</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 text-center backdrop-blur-xs">
+                    <svg viewBox="0 0 240 160" class="w-full max-w-[310px] mx-auto block" aria-hidden="true">
+                        <rect x="20" y="35" width="200" height="90" rx="14" fill="#0F172A" stroke="#F5A623" stroke-width="3"/>
+                        <rect x="38" y="52" width="75" height="56" rx="8" fill="#1E293B" stroke="#1EA1B8" stroke-width="1.5"/>
+                        <rect x="127" y="52" width="75" height="56" rx="8" fill="#1E293B" stroke="#1EA1B8" stroke-width="1.5"/>
+                        <text x="120" y="24" text-anchor="middle" fill="#F5A623" font-size="14" font-weight="bold">JOODY PACK • KSA</text>
+                        <text x="120" y="148" text-anchor="middle" fill="#CBD5E1" font-size="12">مدينة جدة الصناعية الثالثة</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="catalog-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
             <div>
                 <div class="inline-flex items-center gap-2 text-xs font-bold text-accent bg-teal-50 border border-teal-200/70 px-3 py-1 rounded-full mb-2">
@@ -157,7 +208,7 @@
                     <span>•</span>
                     <span>توريد مباشر من المصنع</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-black font-heading text-ink">الأصناف والمنتجات</h1>
+                <h2 class="text-2xl sm:text-3xl font-black font-heading text-ink">الأصناف والمنتجات</h2>
             </div>
             <div class="flex items-center gap-3 text-sm text-muted">
                 <span id="results-count" class="font-semibold text-ink">عرض جميع الأصناف</span>
@@ -325,26 +376,6 @@
             const svgWrap = document.getElementById('brand-logo-svg-wrap');
             imgEl.classList.add('hidden');
             if (svgWrap) svgWrap.classList.remove('hidden');
-        }
-
-        function previewUploadedLogo(input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            try {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    const imgEl = document.getElementById('brand-logo-img');
-                    if (!imgEl || !e.target || !e.target.result) return;
-                    imgEl.src = e.target.result;
-                    handleLogoImageLoad(imgEl);
-                    if (typeof showToast === 'function') {
-                        showToast('تمت معاينة شعار JOODY PACK بنجاح');
-                    }
-                };
-                reader.readAsDataURL(file);
-            } catch (err) {
-                console.error('تعذر معاينة الشعار:', err);
-            }
         }
 
         const products = [
