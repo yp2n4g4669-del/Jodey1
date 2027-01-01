@@ -66,7 +66,7 @@
     </style>
 </head>
 <body>
-    <!-- =================== TOP LANGUAGE BAR ==================== -->
+    <!-- ==================== TOP LANGUAGE BAR ==================== -->
     <div class="bg-ink text-slate-200 border-b border-slate-800 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
             <span id="top-bar-note" class="truncate text-slate-300">
@@ -292,7 +292,7 @@
     <!-- ==================== FLOATING WHATSAPP ICON ==================== -->
     <a
         id="floating-whatsapp-btn"
-        href="https://wa.me/966535966567"
+        href="https://wa.me/966554108767"
         target="_blank"
         rel="noopener"
         aria-label="تواصل معنا عبر واتساب"
@@ -324,7 +324,7 @@
                 <span id="cart-total-qty" class="text-lg font-black text-accent">0</span>
             </div>
             <button id="send-whatsapp-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors disabled:opacity-40">
-                إرسال الطلب عبر واتساب (0535966567)
+                إرسال الطلب عبر واتساب (0554108767)
             </button>
         </div>
     </aside>
@@ -334,6 +334,8 @@
     </div>
 
     <script>
+        const WHATSAPP_PHONE = '966554108767';
+
         const I18N = {
             ar: {
                 pageTitle: 'جودي باك | كتالوج المنتجات — مصنع جودي الدولي للتعبئة والتغليف',
@@ -390,7 +392,7 @@
                 cartTitle: 'سلة الاستفسارات — JOODY PACK',
                 cartEmpty: 'سلة الاستفسارات فارغة حالياً',
                 cartTotalLabel: 'إجمالي القطع/الكميات:',
-                sendWhatsApp: 'إرسال الطلب عبر واتساب (0535966567)',
+                sendWhatsApp: 'إرسال الطلب عبر واتساب (0554108767)',
                 qtyLabel: 'الكمية',
                 removeBtn: 'حذف',
                 waFloatingLabel: 'تواصل معنا عبر واتساب',
@@ -456,7 +458,7 @@
                 cartTitle: 'Quote Cart — JOODY PACK',
                 cartEmpty: 'Your quote cart is currently empty',
                 cartTotalLabel: 'Total Items/Qty:',
-                sendWhatsApp: 'Send Request via WhatsApp (0535966567)',
+                sendWhatsApp: 'Send Request via WhatsApp (0554108767)',
                 qtyLabel: 'Qty',
                 removeBtn: 'Remove',
                 waFloatingLabel: 'Chat with us on WhatsApp',
@@ -608,7 +610,7 @@
             if (waFloat) {
                 waFloat.setAttribute('aria-label', t.waFloatingLabel);
                 waFloat.setAttribute('title', t.waFloatingLabel);
-                waFloat.href = `https://wa.me/966535966567?text=${encodeURIComponent(t.waFloatingGreeting)}`;
+                waFloat.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t.waFloatingGreeting)}`;
             }
 
             document.getElementById('cart-title').textContent = t.cartTitle;
@@ -785,7 +787,7 @@
                 return `• ${name} (${t.qtyLabel}: ${i.qty})`;
             }).join('\n');
             const msg = `${t.waHeader}\n${lines}`;
-            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         });
 
         const drawer = document.getElementById('cart-drawer');
@@ -818,7 +820,7 @@
                 `• ${t.waDetails}: ${details}`
             ].join('\n');
 
-            window.open(`https://wa.me/966535966567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             e.target.reset();
             showToast(t.contactSentToast);
         });
